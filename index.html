@@ -1243,26 +1243,7 @@ html[data-theme="dark"] #praharSection{
 }
 .pr-form-err{color:#B91C1C;font-size:12px;margin-top:6px;display:none}
 
-/* ---------- श्रीदत्तजयंती सप्ताह निमंत्रण — बॅनर कार्ड + पॉप-अप मोडाल ---------- */
-.saptahBanner{
-  background:linear-gradient(90deg,#FFF7ED,#FEF3C7,#FFF7ED);
-  border:2px solid #FBBF24;border-radius:18px;padding:14px;
-}
-html[data-theme="dark"] .saptahBanner{background:linear-gradient(90deg,#2A2014,#332A17,#2A2014);border-color:#8A6A2E}
-.saptahBanner-badge{
-  display:inline-block;background:#8B2605;color:#fff;font-size:11px;font-weight:700;
-  padding:4px 11px;border-radius:20px;margin-bottom:9px;animation:saptahPulseBadge 2.2s ease-in-out infinite;
-}
-@keyframes saptahPulseBadge{0%,100%{opacity:1}50%{opacity:.68}}
-.saptahBanner-title{font-family:var(--f-head);font-weight:800;font-size:16px;color:#4A1403;margin-bottom:11px}
-html[data-theme="dark"] .saptahBanner-title{color:#FBD9B8}
-.saptahBanner-actions{display:flex;gap:8px}
-@media (max-width:360px){.saptahBanner-actions{flex-direction:column}}
-.saptahBanner-pill{
-  flex:1;background:#fff;border:1.5px solid #D97706;color:#8B2605;
-  border-radius:12px;padding:10px 8px;font:inherit;font-weight:700;font-size:12.5px;cursor:pointer;text-align:center;
-}
-html[data-theme="dark"] .saptahBanner-pill{background:#242018;color:#F0A060;border-color:#F0A060}
+/* ---------- श्रीदत्तजयंती सप्ताह निमंत्रण — पॉप-अप मोडाल ---------- */
 
 .saptahModal{
   position:fixed;inset:0;z-index:61;display:grid;place-items:center;
@@ -1296,6 +1277,67 @@ html[data-theme="dark"] .saptahBanner-pill{background:#242018;color:#F0A060;bord
 .saptahModal-btn{display:block;width:100%;padding:12px;border-radius:12px;border:0;font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;margin-bottom:10px}
 .saptahModal-btn.primary{background:linear-gradient(180deg,#E9A812,#B54714);color:#fff8ea}
 .saptahModal-btn.secondary{background:#FFF3EA;color:#8B2605;border:1px solid #E8D8C8;margin-bottom:0}
+.saptahModal-title{font-size:22px}
+
+/* ---------- होम-पेजवरचा ग्रँड हिरो बोर्ड ---------- */
+.saptahHero{
+  position:relative; max-width:860px; margin:0 auto;
+  background:linear-gradient(180deg,#FFF8EB,#FFF1D6 55%,#FFE7BA);
+  border:2px solid #C2410C; border-radius:20px; box-shadow:0 10px 30px -10px rgba(139,38,5,.25);
+  padding:18px 16px 20px; text-align:center;
+}
+.saptahHero::before{
+  content:""; position:absolute; inset:5px; border-radius:16px;
+  border:1px solid rgba(245,158,11,.6); pointer-events:none;
+}
+html[data-theme="dark"] .saptahHero{
+  background:linear-gradient(180deg,#241B10,#2E2213 55%,#3A2A14); border-color:#C97A3C;
+}
+.saptahHero-invoke{font-family:var(--f-head);font-weight:700;font-size:13px;color:#9A3412;margin:2px 0 8px}
+html[data-theme="dark"] .saptahHero-invoke{color:#F0A060}
+.saptahHero-title{
+  font-family:var(--f-head); font-weight:800; letter-spacing:-.2px;
+  font-size:clamp(22px,6vw,32px); line-height:1.3; color:#7C1D05; margin:0 0 10px;
+}
+html[data-theme="dark"] .saptahHero-title{color:#FBD9B8}
+.saptahHero-pill{
+  display:inline-block; background:#7C1D05; color:#FFE8BE; font-weight:700;
+  font-size:clamp(12.5px,3vw,14.5px); padding:7px 16px; border-radius:20px;
+  box-shadow:0 2px 6px rgba(0,0,0,.18); margin-bottom:16px;
+}
+.saptahHero-table{text-align:left; display:flex; flex-direction:column; gap:8px; margin-bottom:18px}
+.shr{
+  background:rgba(255,255,255,.65); border:1px solid rgba(194,65,12,.25); border-radius:12px;
+  padding:9px 12px;
+}
+html[data-theme="dark"] .shr{background:rgba(0,0,0,.18); border-color:rgba(240,160,96,.3)}
+.shr.gold{background:#FDE68A; border-color:#D97706}
+html[data-theme="dark"] .shr.gold{background:#4A3410; border-color:#D9A441}
+.shr b{display:block;font-family:var(--f-head);font-size:13.5px;color:#7C1D05;margin-bottom:2px}
+html[data-theme="dark"] .shr b{color:#F0A060}
+.shr span{font-size:12.5px;line-height:1.55;color:#4A3B2A}
+html[data-theme="dark"] .shr span{color:#E3D5C0}
+.shr u{text-decoration:none;font-weight:700;color:#9A3412}
+html[data-theme="dark"] .shr u{color:#F0A060}
+.shr i{font-style:normal;color:#8A7355;font-size:11.5px}
+html[data-theme="dark"] .shr i{color:#B8A994}
+@media (min-width:640px){
+  .saptahHero-table{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .shr.gold{grid-column:span 2}
+}
+.saptahHero-btn{
+  display:block; width:100%; border:0; border-radius:14px; cursor:pointer; font:inherit;
+  margin-bottom:10px; padding:13px 14px;
+}
+.saptahHero-btn.primary{
+  background:linear-gradient(180deg,#E9A812,#9A3412); color:#fff8ea;
+  font-weight:800; font-size:15px; box-shadow:0 6px 16px -4px rgba(154,52,18,.5);
+}
+.saptahHero-btn.primary small{display:block;font-weight:600;font-size:11px;opacity:.92;margin-top:4px;line-height:1.5}
+.saptahHero-btn.secondary{
+  background:#fff; color:#7C1D05; border:1.5px solid #C2410C; font-weight:700; font-size:14px; margin-bottom:0;
+}
+html[data-theme="dark"] .saptahHero-btn.secondary{background:#242018;color:#F0A060;border-color:#C97A3C}
 .badge-note{
   display:inline-block;font-size:12.5px;font-weight:600;color:var(--kesari);
   background:rgba(217,83,30,.08);border:1px solid rgba(217,83,30,.25);
@@ -1804,6 +1846,30 @@ footer{text-align:center;margin-top:30px;font-size:14px;color:var(--shai-soft);l
   <!-- 🏠 आज — लँडिंग पान: आत्ताची स्थिती + आजचे वेळापत्रक -->
   <div class="pane" role="tabpanel" id="t-today" aria-labelledby="tb-today" tabindex="0">
   <section>
+    <!-- श्री दत्तजयंती सप्ताह निमंत्रण फलक — होम पेजवरचा हिरो बोर्ड -->
+    <div class="saptahHero" id="saptahHero" hidden>
+      <p class="saptahHero-invoke">॥ अवधूत चिंतन श्री गुरुदेव दत्त ॥ • ॥ श्री स्वामी समर्थ ॥</p>
+      <h2 class="saptahHero-title">श्री दत्तजयंती सप्ताह निमंत्रण फलक</h2>
+      <span class="saptahHero-pill">मार्गशीर्ष शु. ८ ते कृ. १ | गुरुवार, दि. १७ ते २४ डिसेंबर २०२६</span>
+
+      <div class="saptahHero-table">
+        <div class="shr"><b>बुधवार, दि. १६ डिसें.</b><span>ग्रामदेवता सन्मान, मंडल मांडणी</span></div>
+        <div class="shr"><b>गुरुवार, दि. १७ डिसें.</b><span>मंडल स्थापना, अग्निस्थापना, स्थापित देवता हवन <i>(स. ८:०० आरतीनंतर अखंड नामजप प्रारंभ)</i></span></div>
+        <div class="shr"><b>शुक्रवार, दि. १८ डिसें.</b><span>नित्य स्वाहाकार, <u>गणेश याग / मनोबोध याग</u> <i>(स. ८:०० आरतीआधी २१ तळलेले मोदक)</i></span></div>
+        <div class="shr"><b>शनिवार, दि. १९ डिसें.</b><span>नित्य स्वाहाकार, <u>स्वामी याग</u></span></div>
+        <div class="shr"><b>रविवार, दि. २० डिसें.</b><span>नित्य स्वाहाकार, <u>गीताई याग</u></span></div>
+        <div class="shr"><b>सोमवार, दि. २१ डिसें.</b><span>नित्य स्वाहाकार, <u>चंडी याग</u> <i>(पारंपरिक वस्त्रे परिधान करावीत)</i></span></div>
+        <div class="shr"><b>मंगळवार, दि. २२ डिसें.</b><span>नित्य स्वाहाकार, <u>रुद्र याग</u> <i>(सायं. ४:०० वा. २१/१०८ बिल्वपत्रे)</i></span></div>
+        <div class="shr gold"><b>बुधवार, दि. २३ डिसें.</b><span>स. ८:०० आरतीनंतर बली पूर्णाहुती • <u>दुपारी १२:३९ वा. श्री दत्त जन्मकाळ, आरती व फराळ प्रसाद</u> <i>(या दिवशी उपवास)</i></span></div>
+        <div class="shr gold"><b>गुरुवार, दि. २४ डिसें.</b><span><u>सकाळी १०:३० वा. श्री सत्यदत्त पूजन, महाआरती, देवता विसर्जन व सप्ताह सांगता</u> <i>(महाआरतीनंतर उपवास सोडणे)</i></span></div>
+      </div>
+
+      <button type="button" class="saptahHero-btn primary" id="saptahHeroPrahar">
+        🙏 अखंड नामजप प्रहरे नोंदणी करा
+        <small>महिला: स. ८ ते रा. ८ | पुरुष: रा. ८ ते स. ८ • संपर्क: श्री. सचिन वरणे ०९८९०४०२६१७</small>
+      </button>
+      <button type="button" class="saptahHero-btn secondary" id="saptahHeroKaryakram">📖 याग नियम व सविस्तर माहिती पहा →</button>
+    </div>
     <!-- पितृपक्ष श्राद्ध तिथी — तात्पुरता, २७ सप्टें ते १० ऑक्टो २०२६ (अमावास्येपर्यंत) दिसतो, नंतर आपोआप लपेल -->
     <div class="card" id="pitrupakshaHomeCard" hidden>
       <img src="assets/images/pitrupaksha-shraddha-tithi-2026.jpg" alt="पितृपक्ष श्राद्ध तिथी — २७ सप्टेंबर ते १० ऑक्टोबर २०२६, अखिल भारतीय श्री स्वामी समर्थ गुरुपीठ त्र्यंबकेश्वर" style="width:100%;border-radius:14px;display:block">
@@ -2019,16 +2085,6 @@ footer{text-align:center;margin-top:30px;font-size:14px;color:var(--shai-soft);l
           <div class="txt" id="nowTxt">वेळापत्रक पाहत आहे…</div>
           <div class="sub" id="nowSub"></div>
         </div>
-      </div>
-    </div>
-  </section>
-  <section>
-    <div class="saptahBanner tilt-card" id="saptahBanner" hidden>
-      <span class="saptahBanner-badge">● विशेष उत्सव • दि. १७ ते २४ डिसेंबर</span>
-      <div class="saptahBanner-title">श्री दत्तजयंती सप्ताह २०२६ — थेट प्रवेश</div>
-      <div class="saptahBanner-actions">
-        <button type="button" class="saptahBanner-pill" id="saptahBannerKaryakram">📅 सप्ताह वेळापत्रक व याग</button>
-        <button type="button" class="saptahBanner-pill" id="saptahBannerPrahar">🙏 प्रहरे सेवा नोंदणी</button>
       </div>
     </div>
   </section>
@@ -9245,19 +9301,19 @@ document.getElementById("bAppShare").addEventListener("click", async (ev)=>{
   });
 })();
 
-// श्रीदत्तजयंती सप्ताह निमंत्रण — बॅनर कार्ड + पॉप-अप मोडाल (आज टॅब)
+// श्रीदत्तजयंती सप्ताह निमंत्रण — होम-पेज हिरो बोर्ड + पॉप-अप मोडाल (आज टॅब)
 (function(){
-  var banner = document.getElementById("saptahBanner");
+  var hero = document.getElementById("saptahHero");
   var modal = document.getElementById("saptahModal");
   var reopenBtn = document.getElementById("saptahReopenBtn");
-  if(!banner && !modal) return;
+  if(!hero && !modal) return;
 
   var START = new Date("2026-12-01T00:00:00+05:30");
   var END = new Date("2026-12-25T00:00:00+05:30");
   var inWindow = new Date() >= START && new Date() < END;
   if(!inWindow) return;
 
-  if(banner) banner.hidden = false;
+  if(hero) hero.hidden = false;
   if(reopenBtn) reopenBtn.hidden = false;
 
   function scrollToAccordion(summaryText){
@@ -9279,8 +9335,8 @@ document.getElementById("bAppShare").addEventListener("click", async (ev)=>{
   function goKaryakram(){ scrollToAccordion("श्रीदत्त जयंती सप्ताह"); }
   function goPrahar(){ scrollToAccordion("अखंड नामजप प्रहरे नोंदणी"); }
 
-  document.getElementById("saptahBannerKaryakram")?.addEventListener("click", goKaryakram);
-  document.getElementById("saptahBannerPrahar")?.addEventListener("click", goPrahar);
+  document.getElementById("saptahHeroKaryakram")?.addEventListener("click", goKaryakram);
+  document.getElementById("saptahHeroPrahar")?.addEventListener("click", goPrahar);
 
   if(!modal) return;
   function closeModal(){
