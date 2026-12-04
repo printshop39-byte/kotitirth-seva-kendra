@@ -1122,6 +1122,54 @@ html[data-theme="sepia"] #yagyaSection{
   font-size:11px;font-weight:700;padding:3px 11px;border-radius:20px;
   box-shadow:0 2px 6px rgba(0,0,0,.18); white-space:nowrap;
 }
+
+/* ---------- नित्य सेवा — उभा टाइमलाइन + चित्रगुप्त वही काउंटर ---------- */
+#nityaSevaSection{
+  --nt-bg:#FAF7F2; --nt-card:#FFFFFF; --nt-border:#E8D8C8;
+  --nt-accent:#8B2605; --nt-accent2:#D97706; --nt-text:#3A2A1E; --nt-sub:#6E5F4C;
+  --nt-active-bg:#FFFBEB; --nt-active-border:#D97706; --nt-pill-bg:#FFF7ED;
+  background:var(--nt-bg); border-radius:18px; padding:16px 14px 18px; margin:10px 0;
+}
+html[data-theme="dark"] #nityaSevaSection{
+  --nt-bg:#1F1A14; --nt-card:#242018; --nt-border:#3A2E22;
+  --nt-accent:#E08A52; --nt-accent2:#F0A060; --nt-text:#F1E7D8; --nt-sub:#B8A994;
+  --nt-active-bg:#2A2014; --nt-active-border:#D9A441; --nt-pill-bg:#2E2619;
+}
+html[data-theme="sepia"] #nityaSevaSection{
+  --nt-bg:#F0E4C6; --nt-card:#F6EBCC; --nt-border:#DCC89A;
+  --nt-accent:#7A2A20; --nt-accent2:#8A4A16; --nt-text:#3A2A1E; --nt-sub:#6E5F4C;
+  --nt-active-bg:#F7EFD3; --nt-active-border:#8A4A16; --nt-pill-bg:#F3E6C2;
+}
+.nt-timeline{position:relative;padding-left:20px;margin:4px 0 16px}
+.nt-timeline::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--nt-accent2),var(--nt-accent))}
+.nt-item{position:relative;background:var(--nt-card);border:1px solid var(--nt-border);border-radius:14px;padding:10px 12px;margin-bottom:10px;transition:background .2s ease,border-color .2s ease}
+.nt-dot{position:absolute;left:-20px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--nt-accent2);border:2px solid var(--nt-bg)}
+.nt-item.nt-active{background:var(--nt-active-bg);border-color:var(--nt-active-border)}
+.nt-item.nt-active .nt-dot{background:var(--nt-active-border);animation:ntPulse 1.8s ease-out infinite}
+@keyframes ntPulse{0%{box-shadow:0 0 0 0 rgba(217,119,6,.5)}70%{box-shadow:0 0 0 8px rgba(217,119,6,0)}100%{box-shadow:0 0 0 0 rgba(217,119,6,0)}}
+.nt-time{display:inline-block;font-weight:700;font-size:13px;color:var(--nt-accent);font-family:var(--f-head)}
+.nt-badge{display:none;margin-left:8px;background:var(--nt-active-border);color:#fff;font-size:10.5px;font-weight:700;padding:2px 9px;border-radius:20px;vertical-align:middle}
+.nt-item.nt-active .nt-badge{display:inline-block}
+.nt-text{margin:4px 0 0;font-size:13.5px;line-height:1.6;color:var(--nt-text)}
+.nt-prad-btn{
+  margin-top:8px;display:inline-flex;align-items:center;gap:6px;
+  background:var(--nt-accent2);color:#fff;border:0;border-radius:20px;
+  padding:7px 14px;font:inherit;font-weight:700;font-size:12.5px;cursor:pointer;
+}
+.nt-guidance-card{background:var(--nt-card);border:1px solid var(--nt-active-border);border-radius:16px;padding:14px;margin-bottom:14px}
+.nt-guidance-head{font-family:var(--f-head);font-weight:700;color:var(--nt-accent);font-size:15px;margin-bottom:4px}
+.nt-guidance-when{font-size:12.5px;color:var(--nt-sub);margin:0 0 10px}
+.nt-pill-row{display:flex;flex-wrap:wrap;gap:8px}
+.nt-pill{background:var(--nt-pill-bg);color:var(--nt-accent);font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:20px}
+.nt-vahi-card{background:var(--nt-card);border:1px solid var(--nt-border);border-radius:16px;padding:14px}
+.nt-vahi-head{font-family:var(--f-head);font-weight:700;color:var(--nt-accent);font-size:15px;margin-bottom:6px}
+.nt-vahi-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--nt-border)}
+.nt-vahi-row:first-of-type{border-top:0}
+.nt-vahi-label{font-size:13px;color:var(--nt-text);line-height:1.5;flex:1}
+.nt-vahi-counter{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.nt-vahi-btn{width:30px;height:30px;border-radius:50%;border:1px solid var(--nt-border);background:var(--nt-pill-bg);color:var(--nt-accent);font-size:17px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit}
+.nt-vahi-count{min-width:22px;text-align:center;font-weight:700;font-size:15px;color:var(--nt-text)}
+.nt-vahi-note{margin:12px 0 0;font-size:12px;color:var(--nt-sub);line-height:1.55}
 .badge-note{
   display:inline-block;font-size:12.5px;font-weight:600;color:var(--kesari);
   background:rgba(217,83,30,.08);border:1px solid rgba(217,83,30,.25);
@@ -2605,27 +2653,105 @@ footer{text-align:center;margin-top:30px;font-size:14px;color:var(--shai-soft);l
           </div>
 
           <div class="stage-tag">सप्ताह कालावधीतील नित्य सेवा (कोटितीर्थ-कोल्हापूर केंद्राचा फलक)</div>
-          <div class="action-box">
-            <ul class="ul">
-              <li><b>सकाळी ५:०० ते ७:०० वा.</b> — श्री गुरुचरित्र पठण</li>
-              <li><b>सकाळी ७:०० ते ७:५० वा.</b> — सामुदायिक श्री दुर्गा सप्तशती पाठ</li>
-              <li><b>सकाळी ८:०० वा.</b> — भूपाळी आरती व प्रसाद, आरतीनंतर विशेष याग</li>
-              <li><b>सकाळी १०:३० वा.</b> — नैवेद्य, आरती व प्रसाद</li>
-              <li><b>सकाळी ११:०० ते सायं. ५:०० वा.</b> — सामुदायिक व वैयक्तिक सेवा</li>
-              <li><b>सायं. ५:०० वा.</b> — सामुदायिक औदुंबर प्रदक्षिणा (६:०० च्या आरतीआधी)</li>
-              <li><b>सायं. ६:०० वा.</b> — नैवेद्य, आरती व प्रसाद</li>
-              <li><b>तिन्ही आरतींनंतर (सकाळी ८, १०:३० व सायं. ६)</b> — सामुदायिक "श्री स्वामी समर्थ" नामजप, प्रवचनात्मक माहिती, सामुदायिक स्तोत्र, प्रार्थना, गीताई, मनाचे श्लोक, श्री कालभैरवाष्टक, श्री तुकाराम महाराजांचा अभंग, पसायदान व ध्यानयोग</li>
-            </ul>
-          </div>
+          <div id="nityaSevaSection">
+            <div class="nt-timeline" id="nityaTimeline">
+              <div class="nt-item" data-start="05:00" data-end="07:00">
+                <div class="nt-dot"></div>
+                <div class="nt-content">
+                  <span class="nt-time">सकाळी ५:०० ते ७:०० वा.</span><span class="nt-badge">आता सुरू</span>
+                  <p class="nt-text">श्री गुरुचरित्र पठण</p>
+                </div>
+              </div>
+              <div class="nt-item" data-start="07:00" data-end="07:50">
+                <div class="nt-dot"></div>
+                <div class="nt-content">
+                  <span class="nt-time">सकाळी ७:०० ते ७:५० वा.</span><span class="nt-badge">आता सुरू</span>
+                  <p class="nt-text">सामुदायिक श्री दुर्गा सप्तशती पाठ</p>
+                </div>
+              </div>
+              <div class="nt-item" data-start="08:00" data-end="10:30">
+                <div class="nt-dot"></div>
+                <div class="nt-content">
+                  <span class="nt-time">सकाळी ८:०० वा.</span><span class="nt-badge">आता सुरू</span>
+                  <p class="nt-text">भूपाळी आरती व प्रसाद, आरतीनंतर विशेष याग</p>
+                </div>
+              </div>
+              <div class="nt-item" data-start="10:30" data-end="11:00">
+                <div class="nt-dot"></div>
+                <div class="nt-content">
+                  <span class="nt-time">सकाळी १०:३० वा.</span><span class="nt-badge">आता सुरू</span>
+                  <p class="nt-text">नैवेद्य, आरती व प्रसाद</p>
+                </div>
+              </div>
+              <div class="nt-item" data-start="11:00" data-end="17:00">
+                <div class="nt-dot"></div>
+                <div class="nt-content">
+                  <span class="nt-time">सकाळी ११:०० ते सायं. ५:०० वा.</span><span class="nt-badge">आता सुरू</span>
+                  <p class="nt-text">सामुदायिक व वैयक्तिक सेवा</p>
+                </div>
+              </div>
+              <div class="nt-item" data-start="17:00" data-end="18:00">
+                <div class="nt-dot"></div>
+                <div class="nt-content">
+                  <span class="nt-time">सायं. ५:०० वा.</span><span class="nt-badge">आता सुरू</span>
+                  <p class="nt-text">सामुदायिक औदुंबर प्रदक्षिणा (६:०० च्या आरतीआधी)</p>
+                  <button type="button" class="nt-prad-btn" id="pradakshinaReadBtn">📖 प्रदक्षिणा गजर व ओव्या वाचा</button>
+                </div>
+              </div>
+              <div class="nt-item" data-start="18:00" data-end="19:00">
+                <div class="nt-dot"></div>
+                <div class="nt-content">
+                  <span class="nt-time">सायं. ६:०० वा.</span><span class="nt-badge">आता सुरू</span>
+                  <p class="nt-text">नैवेद्य, आरती व प्रसाद</p>
+                </div>
+              </div>
+              <div class="nt-item" data-start="19:00" data-end="21:00">
+                <div class="nt-dot"></div>
+                <div class="nt-content">
+                  <span class="nt-time">आरतीनंतर (स. ८, १०:३० व सायं. ६)</span><span class="nt-badge">आता सुरू</span>
+                  <p class="nt-text">सामुदायिक "श्री स्वामी समर्थ" नामजप, प्रवचनात्मक माहिती, सामुदायिक स्तोत्र, प्रार्थना, गीताई, मनाचे श्लोक, श्री कालभैरवाष्टक, श्री तुकाराम महाराजांचा अभंग, पसायदान व ध्यानयोग</p>
+                </div>
+              </div>
+            </div>
 
-          <div class="action-box">
-            <b>🙏 विशेष मार्गदर्शन सेवा</b>
-            <p style="margin:0 0 8px"><i>दि. १७ ते २३ डिसेंबर २०२६, दुपारी ४ ते ५ वा.</i></p>
-            <ul class="ul">
-              <li>वैयक्तिक समस्यांवर आध्यात्मिक मार्गदर्शन</li>
-              <li>वधू-वर सूचक विभाग</li>
-              <li>वास्तुशास्त्र मार्गदर्शन</li>
-            </ul>
+            <div class="nt-guidance-card">
+              <div class="nt-guidance-head">🙏 विशेष मार्गदर्शन सेवा</div>
+              <p class="nt-guidance-when">दि. १७ ते २३ डिसेंबर २०२६ · दुपारी ४:०० ते ५:०० वा.</p>
+              <div class="nt-pill-row">
+                <span class="nt-pill">🧘 वैयक्तिक आध्यात्मिक मार्गदर्शन</span>
+                <span class="nt-pill">💍 वधू-वर सूचक विभाग</span>
+                <span class="nt-pill">🏠 वास्तुशास्त्र मार्गदर्शन</span>
+              </div>
+            </div>
+
+            <div class="nt-vahi-card">
+              <div class="nt-vahi-head">📒 माझी आजची वैयक्तिक सेवा (चित्रगुप्त वही नोंद)</div>
+              <div class="nt-vahi-row" data-key="japMala">
+                <span class="nt-vahi-label">श्री स्वामी समर्थ नामजप (माळा)</span>
+                <div class="nt-vahi-counter">
+                  <button type="button" class="nt-vahi-btn" data-op="-1" aria-label="कमी करा">−</button>
+                  <span class="nt-vahi-count">0</span>
+                  <button type="button" class="nt-vahi-btn" data-op="1" aria-label="वाढवा">+</button>
+                </div>
+              </div>
+              <div class="nt-vahi-row" data-key="saramrut">
+                <span class="nt-vahi-label">श्री स्वामी चरित्र सारामृत (अध्याय)</span>
+                <div class="nt-vahi-counter">
+                  <button type="button" class="nt-vahi-btn" data-op="-1" aria-label="कमी करा">−</button>
+                  <span class="nt-vahi-count">0</span>
+                  <button type="button" class="nt-vahi-btn" data-op="1" aria-label="वाढवा">+</button>
+                </div>
+              </div>
+              <div class="nt-vahi-row" data-key="saptashati">
+                <span class="nt-vahi-label">श्री दुर्गा सप्तशती (पाठ)</span>
+                <div class="nt-vahi-counter">
+                  <button type="button" class="nt-vahi-btn" data-op="-1" aria-label="कमी करा">−</button>
+                  <span class="nt-vahi-count">0</span>
+                  <button type="button" class="nt-vahi-btn" data-op="1" aria-label="वाढवा">+</button>
+                </div>
+              </div>
+              <p class="nt-vahi-note">💡 या सर्व वैयक्तिक सेवांची संख्या केंद्रातील 'चित्रगुप्त वही'मध्ये नियमितपणे नोंदवावी — हा काउंटर फक्त तुमच्या स्वतःच्या आठवणीसाठी आहे, तो केंद्राकडे पाठवला जात नाही.</p>
+            </div>
           </div>
 
           <div class="stage-tag">अखंड नामजप व वैयक्तिक सेवा नोंदीचे नियम</div>
@@ -8673,6 +8799,84 @@ document.getElementById("bAppShare").addEventListener("click", async (ev)=>{
     bodyEl.innerHTML = d.detail;
     sheet.hidden = false;
     requestAnimationFrame(function(){ sheet.classList.add("open"); });
+  });
+})();
+
+// नित्य सेवा टाइमलाइन — "आता सुरू" हायलाइट + औदुंबर प्रदक्षिणा वाचन + चित्रगुप्त वही काउंटर
+(function(){
+  var timeline = document.getElementById("nityaTimeline");
+  if(!timeline) return;
+
+  function istParts(){
+    var d = new Date();
+    var ist = new Date(d.getTime() + (d.getTimezoneOffset()*60000) + (5.5*3600000));
+    return {
+      dateIso: ist.getFullYear() + "-" + String(ist.getMonth()+1).padStart(2,"0") + "-" + String(ist.getDate()).padStart(2,"0"),
+      minutes: ist.getHours()*60 + ist.getMinutes()
+    };
+  }
+  function toMin(hhmm){ var p = hhmm.split(":"); return (+p[0])*60 + (+p[1]); }
+
+  var now = istParts();
+  var inSaptah = now.dateIso >= "2026-12-17" && now.dateIso <= "2026-12-24";
+  if(inSaptah){
+    [...timeline.querySelectorAll(".nt-item")].forEach(function(item){
+      var s = toMin(item.dataset.start), e = toMin(item.dataset.end);
+      if(now.minutes >= s && now.minutes < e) item.classList.add("nt-active");
+    });
+  }
+
+  // औदुंबर प्रदक्षिणा — गजर व ओव्या वाचन (data/aarti.json मधील तोच मजकूर, एकच स्रोत)
+  document.getElementById("pradakshinaReadBtn")?.addEventListener("click", async function(){
+    var sheet = document.getElementById("bsheet");
+    var titleEl = document.getElementById("bsheetTitle");
+    var subEl = document.getElementById("bsheetSub");
+    var bodyEl = document.getElementById("bsheetBody");
+    if(!sheet) return;
+    titleEl.textContent = "औदुंबर प्रदक्षिणा";
+    subEl.textContent = "सायं. ५:०० — सामुदायिक औदुंबर प्रदक्षिणा";
+    bodyEl.innerHTML = "<p>मजकूर आणत आहोत…</p>";
+    sheet.hidden = false;
+    requestAnimationFrame(function(){ sheet.classList.add("open"); });
+    try{
+      var res = await fetch("data/aarti.json");
+      var data = await res.json();
+      var item = (data.items || []).find(function(a){ return a.title === "औदुंबर प्रदक्षिणा"; });
+      if(item && item.ovya){
+        bodyEl.innerHTML = item.ovya.map(function(o){ return '<p class="ovi devanagari-sacred">' + o + '</p>'; }).join("");
+      } else {
+        bodyEl.innerHTML = "<p>मजकूर सध्या उपलब्ध नाही — 'आरती' टॅब > आरतीचा पाठ येथे पहा.</p>";
+      }
+    }catch(e){
+      bodyEl.innerHTML = "<p>मजकूर आणता आले नाही — 'आरती' टॅब > आरतीचा पाठ येथे पहा.</p>";
+    }
+  });
+
+  // चित्रगुप्त वही — वैयक्तिक सेवा काउंटर (फक्त या ब्राउझरपुरते, रोज रीसेट होते)
+  var VAHI_KEY = "chitragupta.vahi.v1";
+  var today = istParts().dateIso;
+  var vahi;
+  try{
+    vahi = JSON.parse(localStorage.getItem(VAHI_KEY) || "null");
+  }catch(e){ vahi = null; }
+  if(!vahi || vahi.date !== today){
+    vahi = { date: today, counts: { japMala:0, saramrut:0, saptashati:0 } };
+  }
+  function saveVahi(){
+    try{ localStorage.setItem(VAHI_KEY, JSON.stringify(vahi)); }catch(e){}
+  }
+  document.querySelectorAll(".nt-vahi-row").forEach(function(row){
+    var key = row.dataset.key;
+    var countEl = row.querySelector(".nt-vahi-count");
+    countEl.textContent = vahi.counts[key] || 0;
+    row.querySelectorAll(".nt-vahi-btn").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var next = (vahi.counts[key] || 0) + (+btn.dataset.op);
+        vahi.counts[key] = Math.max(0, next);
+        countEl.textContent = vahi.counts[key];
+        saveVahi();
+      });
+    });
   });
 })();
 </script>
