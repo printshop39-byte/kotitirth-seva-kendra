@@ -1064,6 +1064,64 @@ html[data-theme="dark"] .alert-box > b{color:#F08A8A}
   font-weight:700;padding:2px 9px;border-radius:20px;
 }
 @media (max-width:360px){.info-grid{grid-template-columns:1fr}}
+
+/* ---------- यज्ञयाग सप्ताह वेळापत्रक — वेगळी, आधुनिक कार्ड रचना ---------- */
+#yagyaSection{
+  --yc-bg:#FAF7F2; --yc-card:#FFFFFF; --yc-border:#E8D8C8;
+  --yc-accent:#9A3412; --yc-accent2:#D97706; --yc-head:#8B2605;
+  --yc-text:#3A2A1E; --yc-sub:#6E5F4C;
+  --yc-special-bg:#FFFBEB; --yc-special-border:#F59E0B; --yc-pill-bg:#FFF7ED;
+  background:var(--yc-bg); border-radius:18px; padding:14px 12px 16px; margin:10px 0;
+}
+html[data-theme="dark"] #yagyaSection{
+  --yc-bg:#1F1A14; --yc-card:#242018; --yc-border:#3A2E22;
+  --yc-accent:#E08A52; --yc-accent2:#F0A060; --yc-head:#F0A060;
+  --yc-text:#F1E7D8; --yc-sub:#B8A994;
+  --yc-special-bg:#2A2014; --yc-special-border:#D9A441; --yc-pill-bg:#2E2619;
+}
+html[data-theme="sepia"] #yagyaSection{
+  --yc-bg:#F0E4C6; --yc-card:#F6EBCC; --yc-border:#DCC89A;
+  --yc-accent:#7A2A20; --yc-accent2:#8A4A16; --yc-head:#7A2A20;
+  --yc-text:#3A2A1E; --yc-sub:#6E5F4C;
+  --yc-special-bg:#F7EFD3; --yc-special-border:#8A4A16; --yc-pill-bg:#F3E6C2;
+}
+.yc-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:640px){.yc-grid{grid-template-columns:1fr 1fr}}
+.yc{
+  position:relative; background:var(--yc-card); border:1px solid var(--yc-border);
+  border-radius:18px; padding:14px 14px 14px 20px; cursor:pointer;
+  box-shadow:0 2px 8px rgba(139,38,5,.06);
+  transition:transform .15s ease, box-shadow .15s ease;
+  font:inherit; text-align:left; width:100%; display:block;
+}
+.yc::before{
+  content:""; position:absolute; left:0; top:14px; bottom:14px; width:4px;
+  border-radius:4px; background:var(--yc-accent);
+}
+.yc:hover{box-shadow:0 6px 18px rgba(139,38,5,.14); transform:translateY(-1px)}
+.yc:active{transform:scale(.98)}
+.yc.special{background:var(--yc-special-bg); border-color:var(--yc-special-border)}
+.yc.special::before{background:var(--yc-special-border)}
+.yc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:9px}
+.yc-date{display:flex;flex-direction:column;gap:4px}
+.yc-day{font-size:12px;color:var(--yc-head);font-weight:600}
+.yc-pill{
+  display:inline-block;background:var(--yc-pill-bg);color:var(--yc-head);
+  font-weight:700;font-size:13px;padding:3px 11px;border-radius:20px;width:fit-content;
+}
+.yc-icon{
+  width:40px;height:40px;border-radius:50%;background:var(--yc-pill-bg);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.yc-icon svg{width:22px;height:22px;stroke:var(--yc-accent2);fill:none}
+.yc-main{font-family:var(--f-head);font-size:16px;line-height:1.5;color:var(--yc-text);font-weight:700;margin:0 0 3px}
+.yc-main .yg{color:var(--yc-accent)}
+.yc-sub{font-size:12.5px;color:var(--yc-sub);line-height:1.55}
+.yc-today-badge{
+  position:absolute;top:-9px;right:14px;background:var(--yc-accent);color:#fff;
+  font-size:11px;font-weight:700;padding:3px 11px;border-radius:20px;
+  box-shadow:0 2px 6px rgba(0,0,0,.18); white-space:nowrap;
+}
 .badge-note{
   display:inline-block;font-size:12.5px;font-weight:600;color:var(--kesari);
   background:rgba(217,83,30,.08);border:1px solid rgba(217,83,30,.25);
@@ -2606,16 +2664,8 @@ footer{text-align:center;margin-top:30px;font-size:14px;color:var(--shai-soft);l
           </div>
 
           <div class="stage-tag">श्रीदत्तजयंती अखंड नाम-जप-यज्ञ सप्ताह वेळापत्रक</div>
-          <div class="info-grid">
-            <div class="info-card"><span class="ic">🔥</span><b>बुधवार, दि. १६ डिसेंबर</b><p>ग्रामदेवता सन्मान, मंडल मांडणी</p></div>
-            <div class="info-card"><span class="ic">🔥</span><b>गुरुवार, दि. १७ डिसेंबर</b><p>मंडल स्थापना, अग्निस्थापना, स्थापित देवता हवन</p></div>
-            <div class="info-card"><span class="ic">🔥</span><b>शुक्रवार, दि. १८ डिसेंबर</b><p>नित्यस्वाहाकार, <span class="yg">गणेश याग/मनोबोध याग</span></p></div>
-            <div class="info-card"><span class="ic">🔥</span><b>शनिवार, दि. १९ डिसेंबर</b><p>नित्य स्वाहाकार, <span class="yg">स्वामी याग</span></p></div>
-            <div class="info-card"><span class="ic">🔥</span><b>रविवार, दि. २० डिसेंबर</b><p>नित्य स्वाहाकार, <span class="yg">गीताई याग</span></p></div>
-            <div class="info-card"><span class="ic">🔥</span><b>सोमवार, दि. २१ डिसेंबर</b><p>नित्य स्वाहाकार, <span class="yg">चंडी याग</span></p></div>
-            <div class="info-card"><span class="ic">🔥</span><b>मंगळवार, दि. २२ डिसेंबर</b><p>नित्य स्वाहाकार, <span class="yg">रुद्र याग</span></p></div>
-            <div class="info-card"><span class="ic">🔥</span><b>बुधवार, दि. २३ डिसेंबर</b><p>सकाळी ८:०० च्या आरतीनंतर <span class="yg">बली पूर्णाहुती</span> · दुपारी १२:३९ वा. श्री दत्त जन्मकाळ, आरती व प्रसाद</p></div>
-            <div class="info-card"><span class="ic">🔥</span><b>गुरुवार, दि. २४ डिसेंबर</b><p>श्री सत्यदत्त पूजन, देवता विसर्जन, अखंड नाम-जप-यज्ञ सप्ताह सांगता</p></div>
+          <div id="yagyaSection">
+            <div class="yc-grid" id="yagyaGrid"></div>
           </div>
 
           <div class="action-box">
@@ -8540,6 +8590,89 @@ document.getElementById("bAppShare").addEventListener("click", async (ev)=>{
         }, 400);
       });
     }
+  });
+})();
+
+// यज्ञयाग सप्ताह वेळापत्रक — कार्ड ग्रिड + टॅप केल्यावर तपशील bottom-sheet
+(function(){
+  var grid = document.getElementById("yagyaGrid");
+  if(!grid) return;
+
+  var ICONS = {
+    kalash: '<svg viewBox="0 0 24 24"><path d="M9 3c0 1.2 1.3 2 3 2s3-.8 3-2" stroke-linecap="round"/><path d="M7 6h10l-1.2 11.5A3 3 0 0 1 12.8 20h-1.6a3 3 0 0 1-3-2.5L7 6Z" stroke-linejoin="round"/><path d="M9.5 10.5h5M9 14h6" stroke-linecap="round"/></svg>',
+    agni: '<svg viewBox="0 0 24 24"><path d="M12 3c2 3-2 4-1 7 .6-1 1.5-1.3 2-.5 1 1.5-1 3-3 3-3 0-5-2-5-5.5C5 4 8 2 8 2c-1 2 .5 3 1.5 2.5C10.5 4 10 3 12 3Z" stroke-linejoin="round"/><path d="M8 20h8" stroke-linecap="round"/></svg>',
+    modak: '<svg viewBox="0 0 24 24"><path d="M12 4c3 2 6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 3-8 6-10Z" stroke-linejoin="round"/><path d="M9 13c1 1 2 1.3 3 1.3s2-.3 3-1.3M9 16c1 .8 2 1 3 1s2-.2 3-1"/></svg>',
+    sun: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke-linecap="round"/></svg>',
+    book: '<svg viewBox="0 0 24 24"><path d="M12 6c-1.5-1.3-3.5-2-6-2v13c2.5 0 4.5.7 6 2 1.5-1.3 3.5-2 6-2V4c-2.5 0-4.5.7-6 2Z" stroke-linejoin="round"/><path d="M12 6v13"/></svg>',
+    trishul: '<svg viewBox="0 0 24 24"><path d="M12 3v18M12 3c-1.5 0-2.5 1.3-2.5 3S10.5 9 12 9m0-6c1.5 0 2.5 1.3 2.5 3S13.5 9 12 9M7 5c0 1.5 1.3 2.5 3 2.5M17 5c0 1.5-1.3 2.5-3 2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 21h8" stroke-linecap="round"/></svg>',
+    leaf: '<svg viewBox="0 0 24 24"><path d="M12 4c2 3 2 6 0 9-2-3-2-6 0-9Z" stroke-linejoin="round"/><path d="M12 4C9 5 7 8 7 11c2 .5 4-.3 5-2M12 4c3 1 5 4 5 7-2 .5-4-.3-5-2" stroke-linejoin="round"/><path d="M12 13v7" stroke-linecap="round"/></svg>',
+    diya: '<svg viewBox="0 0 24 24"><path d="M12 4c1 2-1.5 2.5-1 4.5.3-.6.9-.8 1.2-.3.6.9-.6 1.8-1.8 1.8" stroke-linecap="round"/><path d="M4 15c1.5 1 4.5 1.5 8 1.5s6.5-.5 8-1.5c-.5 3-3.5 5.5-8 5.5S4.5 18 4 15Z" stroke-linejoin="round"/></svg>',
+    lotus: '<svg viewBox="0 0 24 24"><path d="M12 20c-4-1-6-4-6-7 2 0 4 1.5 6 4 2-2.5 4-4 6-4 0 3-2 6-6 7Z" stroke-linejoin="round"/><path d="M12 13c-1-2.5-.5-5 0-7 .5 2 1 4.5 0 7Z" stroke-linejoin="round"/></svg>'
+  };
+
+  var YAGYA_DAYS = [
+    { date:"2026-12-16", day:"बुधवार", icon:"kalash", main:"पूर्वतयारी दिवस", sub:"ग्रामदेवता सन्मान, मंडल मांडणी",
+      detail:"<p>सप्ताहाच्या पूर्वतयारीचा दिवस — ग्रामदेवतेचा सन्मान करून मंडल मांडणी केली जाते. विशेष साहित्य आणण्याची गरज नाही.</p>" },
+    { date:"2026-12-17", day:"गुरुवार", icon:"agni", main:"मंडल स्थापना व अग्निस्थापना", sub:"स्थापित देवता हवन · अखंड नामजप प्रारंभ",
+      detail:"<p>सकाळी ८:०० च्या भूपाळी आरतीनंतर मंडल स्थापना, अग्निस्थापना व स्थापित देवतांचे हवन होईल. याच दिवसापासून (स. ८:०० नंतर) गुरुवार दि. २४ डिसेंबर (स. १०:३० पर्यंत) अखंड नामजप सुरू राहील.</p>" },
+    { date:"2026-12-18", day:"शुक्रवार", icon:"modak", main:"<span class=\"yg\">गणेश याग / मनोबोध याग</span>", sub:"नित्य स्वाहाकार",
+      detail:"<p><b>आणायचे साहित्य</b> — सकाळी ८:०० च्या आरतीआधी किमान २१ तळलेले मोदक आणून द्यावेत (तळलेलेच असावेत, वाफवलेले/उकडलेले नकोत).</p><p><b>मनोबोध याग</b> — शालेय विद्यार्थी व तरुणांनी आवर्जून सहभागी व्हावे.</p>" },
+    { date:"2026-12-19", day:"शनिवार", icon:"sun", main:"<span class=\"yg\">श्री स्वामी याग</span>", sub:"नित्य स्वाहाकार",
+      detail:"<p>स्वच्छ, पारंपरिक वस्त्रे परिधान करून सकाळी ८:०० च्या आरतीपूर्वी उपस्थित राहावे. प्रहरे सेवेत सहभागी होऊन वैयक्तिक सेवा 'चित्रगुप्त वही'त नोंदवावी. सायं. ५:०० वाजता सामुदायिक औदुंबर प्रदक्षिणेत सहभागी व्हावे.</p>" },
+    { date:"2026-12-20", day:"रविवार", icon:"book", main:"<span class=\"yg\">श्री गीताई याग</span>", sub:"नित्य स्वाहाकार",
+      detail:"<p>शक्य असल्यास आपली 'गीताई' पोथी सोबत आणावी व सकाळी ८:०० च्या आरतीपूर्वी आसन ग्रहण करावे. रविवार सुट्टीचा दिवस असल्याने जास्तीत जास्त सेवेकऱ्यांनी सहभागी व्हावे.</p>" },
+    { date:"2026-12-21", day:"सोमवार", icon:"trishul", main:"<span class=\"yg\">श्री चंडी याग</span>", sub:"नित्य स्वाहाकार",
+      detail:"<p><b>वस्त्रसंहिता</b> — स्त्रियांनी साडी किंवा पारंपरिक पोशाख घालून यावे. काळ्या रंगाचे कपडे शक्यतो टाळावेत.</p><p>हवनाची सांगता देवीला ११ अलंकार व वस्त्र आहुती तसेच कोहळा पूर्णाहुतीने होते.</p>" },
+    { date:"2026-12-22", day:"मंगळवार", icon:"leaf", main:"<span class=\"yg\">श्री रुद्र याग</span>", sub:"नित्य स्वाहाकार",
+      detail:"<p><b>आणायचे साहित्य</b> — सायंकाळी ४:०० वाजता किमान २१ किंवा १०८ बिल्वपत्रे (बेलपत्रे) घेऊन यावीत.</p>" },
+    { date:"2026-12-23", day:"बुधवार", icon:"diya", main:"<span class=\"yg\">बली पूर्णाहुती</span> व श्री दत्त जन्मकाळ", sub:"दुपारी १२:३९ वा. जन्मकाळ, आरती व प्रसाद", special:true,
+      detail:"<p>सकाळी ८:०० च्या आरतीनंतर बली पूर्णाहुती होईल. नैवेद्य आरती सकाळी १०:३० ऐवजी दुपारी १२:३९ नंतर होते — बरोबर १२:३९ वाजता 'अवधूत चिंतन श्री गुरुदेव दत्त' असा तीन वेळा जयजयकार करून आरती करावी.</p><p><b>या दिवशी</b> — अन्नाऐवजी फराळाचा उपवासाचा नैवेद्य करावा. सकाळच्या ३ व सायंकाळच्या २ आरत्या कराव्यात.</p>" },
+    { date:"2026-12-24", day:"गुरुवार", icon:"lotus", main:"सप्ताह सांगता", sub:"श्री सत्यदत्त पूजन, स. १०:३० महाआरती", special:true,
+      detail:"<p><b>आणायचे साहित्य</b> — सकाळी ८:०० च्या आरतीआधी घरून पुरण व बरोबर २१ तुपाच्या वाती घेऊन यावे.</p><p>सकाळी ८ ची आरती झाल्यानंतर १०:३० पूर्वी श्रीसत्यदत्त पूजन करून ११ माळा जप करावा. १०:३० ची महाआरती व प्रसाद वाटपानंतर उपवास सोडावा.</p>" }
+  ];
+
+  var MARATHI_DIGITS = ["०","१","२","३","४","५","६","७","८","९"];
+  function devNum(n){ return String(n).split("").map(function(d){ return MARATHI_DIGITS[+d] || d; }).join(""); }
+  var MONTH_NAAV = { "12":"डिसेंबर" };
+  function dateLabel(iso){
+    var p = iso.split("-"); var day = +p[2];
+    return "दि. " + devNum(day) + " " + (MONTH_NAAV[p[1]] || "");
+  }
+
+  var todayIso = (function(){
+    var d = new Date();
+    var ist = new Date(d.getTime() + (d.getTimezoneOffset()*60000) + (5.5*3600000));
+    return ist.getFullYear() + "-" + String(ist.getMonth()+1).padStart(2,"0") + "-" + String(ist.getDate()).padStart(2,"0");
+  })();
+
+  grid.innerHTML = YAGYA_DAYS.map(function(d, idx){
+    var isToday = d.date === todayIso;
+    return '<button type="button" class="yc' + (d.special ? " special" : "") + '" data-idx="' + idx + '">'
+      + (isToday ? '<span class="yc-today-badge">आजचा कार्यक्रम</span>' : "")
+      + '<div class="yc-top">'
+      +   '<div class="yc-date"><span class="yc-day">' + d.day + '</span><span class="yc-pill">' + dateLabel(d.date) + '</span></div>'
+      +   '<div class="yc-icon">' + (ICONS[d.icon] || "") + '</div>'
+      + '</div>'
+      + '<div class="yc-main">' + d.main + '</div>'
+      + '<div class="yc-sub">' + d.sub + '</div>'
+      + '</button>';
+  }).join("");
+
+  grid.addEventListener("click", function(e){
+    var btn = e.target.closest(".yc");
+    if(!btn) return;
+    var d = YAGYA_DAYS[+btn.dataset.idx];
+    if(!d) return;
+    var sheet = document.getElementById("bsheet");
+    var titleEl = document.getElementById("bsheetTitle");
+    var subEl = document.getElementById("bsheetSub");
+    var bodyEl = document.getElementById("bsheetBody");
+    if(!sheet) return;
+    titleEl.innerHTML = d.main.replace(/<[^>]*class="yg"[^>]*>|<\/span>/g, "");
+    subEl.textContent = d.day + ", " + dateLabel(d.date) + " २०२६";
+    bodyEl.innerHTML = d.detail;
+    sheet.hidden = false;
+    requestAnimationFrame(function(){ sheet.classList.add("open"); });
   });
 })();
 </script>
