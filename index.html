@@ -88,11 +88,11 @@
   --kesari-teja:#D9531E; /* उजळ भगवा – फक्त रेषा, पट्ट्या, सजावट */
   --haldi:#E9A812;       /* हळद – हायलाइट */
   --ratra:#1C1F3B;       /* गडद निळा – "आत्ता" पट्टी */
-  --kagad:#FFFFFF;       /* पार्श्वभूमी — शुभ्र पांढरी */
+  --kagad:#FAF7F2;       /* पार्श्वभूमी — उबदार चंदनी छटा (पांढऱ्या कार्डांना उठाव मिळावा म्हणून) */
   --card:#FFFFFF;
   --shai:#16234A;        /* मजकुराचा रंग — गडद निळा */
   --shai-soft:#445077;
-  --line:#DCE3F0;
+  --line:#E8D8C8;
   --r:16px;
   --read-fs:1;           /* A+/A− वाचन स्केल */
   --band-top:#8C1D2B;
@@ -418,6 +418,15 @@ html[data-theme="dark"] .ovi.focus-verse{background:rgba(212,168,75,.18)}
 }
 .hero-share:active{transform:scale(.97)}
 .hero-share:focus-visible{outline:3px solid var(--haldi);outline-offset:2px}
+.hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+.hero-actions .hero-share{margin-top:0}
+.hero-qr-link{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:9px 16px;border-radius:999px;font-weight:600;font-size:13.5px;
+  background:transparent;color:var(--kesari);border:1px dashed rgba(217,83,30,.5);
+  text-decoration:none;font-family:inherit;
+}
+.hero-qr-link:active{transform:scale(.97)}
 
 /* ---------- "आत्ता" पट्टी (मुख्य वैशिष्ट्य) ---------- */
 .now{
@@ -629,7 +638,7 @@ html[data-theme="dark"] .tabs{background:rgba(36,32,24,.92)}
   flex:1;border:0;background:none;cursor:pointer;
   font-family:inherit;font-size:14.5px;font-weight:600;color:var(--shai-soft);
   padding:10px 4px 11px;display:flex;flex-direction:column;align-items:center;gap:3px;
-  min-height:52px;
+  min-height:56px;
   border-top:3px solid transparent;margin-top:-1px;
   transition:color .2s ease, border-color .25s ease;
 }
@@ -642,7 +651,7 @@ html[data-theme="dark"] .tabs{background:rgba(36,32,24,.92)}
   40%{transform:scaleY(1.12) scaleX(.92); opacity:1}
   70%{transform:scaleY(.92) scaleX(1.06); opacity:.85}
 }
-.tabs button.on{color:var(--kumkum);border-top-color:var(--day-accent, var(--kesari));background:transparent}
+.tabs button.on{color:var(--kumkum);font-weight:800;border-top-color:var(--day-accent, var(--kesari));background:transparent}
 .tabs button:focus-visible{outline:3px solid var(--haldi);outline-offset:-3px}
 
 /* होम स्क्रीन पट्टी — पान उघडताच सर्वात वर दिसते (QR ने येणाऱ्यांसाठी, स्क्रोल करावी लागू नये) */
@@ -1808,7 +1817,10 @@ footer{text-align:center;margin-top:30px;font-size:14px;color:var(--shai-soft);l
   <div class="hero">
     <h1>श्री स्वामी समर्थ सेवा केंद्र (दिंडोरी प्रणित)<span class="hero-sub">आध्यात्मिक सेवा · बाल संस्कार</span></h1>
     <div class="place">📍 कोटितीर्थ, कोल्हापूर</div>
-    <button type="button" class="hero-share" id="bAppShare">📤 इतरांना पाठवा — QR/लिंक शिवाय</button>
+    <div class="hero-actions">
+      <button type="button" class="hero-share" id="bAppShare">📤 इतरांना पाठवा — QR/लिंक शिवाय</button>
+      <a class="hero-qr-link" href="qr.html" target="_blank" rel="noopener">📱 QR कोड दाखवा</a>
+    </div>
   </div>
 
   <!-- होम स्क्रीनवर ठेवा — QR स्कॅन करून येणाऱ्यांना पानाच्या सर्वात वर लगेच दिसते -->
@@ -8357,13 +8369,21 @@ const aartiSub = (function(){
 
   const iOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
               (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  // WhatsApp/Facebook/Instagram सारख्या इन-ॲप ब्राउझरमध्ये beforeinstallprompt कधीच
+  // फायर होत नाही — त्यामुळे आधी हे तपासून वेगळी, कृतीयोग्य सूचना दाखवतो.
+  const inApp = /FBAN|FBAV|Instagram|WhatsApp/i.test(navigator.userAgent);
   let prompt = null;
 
   addEventListener("beforeinstallprompt", e => {      // Android / Chrome
     e.preventDefault(); prompt = e; banner.hidden = false;
   });
 
-  if(iOS){                                            // iPhone — नेटिव्ह प्रॉम्प्ट नाही, सूचना दाखवा
+  if(inApp){                                          // इन-ॲप ब्राउझर — Chrome मध्ये उघडल्याशिवाय इन्स्टॉल शक्य नाही
+    title.textContent = "📲 होम स्क्रीनवर ॲप जोडायचे आहे?";
+    hint.innerHTML = "वरच्या <b>३ डॉट्स (⋮)</b> वर क्लिक करून <b>'Open in Chrome'</b> (ब्राउझरमध्ये उघडा) निवडा.";
+    btn.hidden = true;
+    banner.hidden = false;
+  } else if(iOS){                                     // iPhone — नेटिव्ह प्रॉम्प्ट नाही, सूचना दाखवा
     // शेअर बटण Safari च्या आवृत्ती/सेटिंगनुसार वर किंवा खाली असू शकतं — "खालचं" असं
     // ठामपणे सांगितलं तर काही फोनवर चुकीचं ठरतं, म्हणून दोन्ही शक्यता सांगितल्या आहेत.
     // "कसं ते बघा" बटण आधी फक्त आधीच दिसणाऱ्या मजकुराकडे स्क्रोल करत होतं — काहीच न
