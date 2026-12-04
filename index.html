@@ -1042,15 +1042,27 @@ html[data-theme="dark"] .alert-box > b{color:#F08A8A}
 .mantra-chip .cnt{font-weight:700;color:var(--kesari);white-space:nowrap;font-size:12px}
 
 /* ---------- माहिती-मुद्दे आयकॉन-कार्ड ग्रिड (उदा. दीपदानाचे महत्त्व) ---------- */
-.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
 .info-card{
-  background:var(--card);border:1px solid var(--line);border-radius:12px;
-  padding:12px 10px;text-align:center;
+  position:relative;overflow:hidden;
+  background:linear-gradient(165deg,var(--card),var(--kagad));
+  border:1px solid var(--line);border-radius:14px;
+  padding:14px 12px 13px;text-align:center;
+  box-shadow:0 2px 10px rgba(140,29,43,.07);
+  transition:transform .15s ease, box-shadow .15s ease;
 }
-.info-card .ic{font-size:22px;display:block;margin-bottom:6px}
-.info-card b{display:block;font-size:13.5px;color:var(--kumkum);margin-bottom:4px}
-.info-card p{font-size:12.5px;line-height:1.5;color:var(--shai-soft);margin:0}
-.info-card p .yg{color:var(--kesari);font-weight:700}
+.info-card::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--kesari),var(--kesari-teja));
+}
+.info-card:active{transform:scale(.97)}
+.info-card .ic{font-size:25px;display:block;margin-bottom:7px}
+.info-card b{display:block;font-family:var(--f-head);font-size:14.5px;color:var(--kumkum);margin-bottom:5px}
+.info-card p{font-size:12.5px;line-height:1.55;color:var(--shai-soft);margin:0}
+.info-card p .yg{
+  display:inline-block;margin-top:3px;color:#fff;background:var(--kesari);
+  font-weight:700;padding:2px 9px;border-radius:20px;
+}
 @media (max-width:360px){.info-grid{grid-template-columns:1fr}}
 .badge-note{
   display:inline-block;font-size:12.5px;font-weight:600;color:var(--kesari);
@@ -2754,7 +2766,7 @@ footer{text-align:center;margin-top:30px;font-size:14px;color:var(--shai-soft);l
               <li>श्री स्वामी समर्थ महाराज की जय</li>
               <li>श्री गुरुदेव दत्त</li>
               <li>श्री त्र्यंबकेश्वर महाराज की जय</li>
-              <li>सद्‌गुरु प. पू. मोरेदादा की जय</li>
+              <li>सद्गुरु प. पू. मोरेदादा की जय</li>
               <li>श्री स्वामी समर्थ गुरुमाऊली की जय</li>
               <li>भारत माता की जय</li>
             </ul>
