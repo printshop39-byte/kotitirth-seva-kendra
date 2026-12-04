@@ -1170,6 +1170,68 @@ html[data-theme="sepia"] #nityaSevaSection{
 .nt-vahi-btn{width:30px;height:30px;border-radius:50%;border:1px solid var(--nt-border);background:var(--nt-pill-bg);color:var(--nt-accent);font-size:17px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit}
 .nt-vahi-count{min-width:22px;text-align:center;font-weight:700;font-size:15px;color:var(--nt-text)}
 .nt-vahi-note{margin:12px 0 0;font-size:12px;color:var(--nt-sub);line-height:1.55}
+
+/* ---------- अखंड नामजप प्रहरे नोंदणी ---------- */
+#praharSection{
+  --pr-bg:#FAF7F2; --pr-card:#FFFFFF; --pr-border:#E8D8C8;
+  --pr-mahila:#8B2605; --pr-mahila-bg:#FFF3EA;
+  --pr-purush:#3B3270; --pr-purush-bg:#EFEDFB;
+  --pr-gold:#D97706; --pr-text:#3A2A1E; --pr-sub:#6E5F4C;
+  background:var(--pr-bg); border-radius:16px; padding:4px 2px 2px;
+}
+html[data-theme="dark"] #praharSection{
+  --pr-bg:#1F1A14; --pr-card:#242018; --pr-border:#3A2E22;
+  --pr-mahila:#E08A52; --pr-mahila-bg:#2E2014; --pr-purush:#AFA6E8; --pr-purush-bg:#211F33;
+  --pr-gold:#D9A441; --pr-text:#F1E7D8; --pr-sub:#B8A994;
+}
+.pr-rules-card{background:var(--pr-card);border:1px solid var(--pr-gold);border-radius:16px;padding:14px;margin-bottom:14px}
+.pr-rules-when{font-family:var(--f-head);font-weight:700;color:var(--pr-text);font-size:14.5px;margin-bottom:8px}
+.pr-rules-list{margin:0 0 10px;padding-left:18px;font-size:12.5px;line-height:1.6;color:var(--pr-sub)}
+.pr-rules-list li{margin-bottom:5px}
+.pr-coord-btn{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  background:var(--pr-mahila);color:#fff;text-decoration:none;
+  border-radius:12px;padding:11px;font-weight:700;font-size:13.5px;
+}
+.pr-date-row{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
+.pr-date-row::-webkit-scrollbar{display:none}
+.pr-date-pill{
+  flex-shrink:0;background:var(--pr-card);border:1px solid var(--pr-border);border-radius:14px;
+  padding:8px 13px;text-align:center;font-size:12.5px;color:var(--pr-text);cursor:pointer;font:inherit;
+}
+.pr-date-pill b{display:block;font-family:var(--f-head);font-size:14px;margin-bottom:1px}
+.pr-date-pill.active{background:var(--pr-mahila);border-color:var(--pr-mahila);color:#fff}
+.pr-dept-toggle{display:flex;gap:8px;margin-bottom:14px}
+.pr-dept-btn{
+  flex:1;border:1.5px solid var(--pr-border);border-radius:14px;padding:10px 8px;
+  background:var(--pr-card);color:var(--pr-sub);font:inherit;cursor:pointer;text-align:center;
+}
+.pr-dept-btn small{display:block;font-size:10.5px;margin-top:2px;opacity:.85}
+.pr-dept-btn.mahila.active{background:var(--pr-mahila-bg);border-color:var(--pr-mahila);color:var(--pr-mahila);font-weight:700}
+.pr-dept-btn.purush.active{background:var(--pr-purush-bg);border-color:var(--pr-purush);color:var(--pr-purush);font-weight:700}
+.pr-slot-card{background:var(--pr-card);border:1px solid var(--pr-border);border-radius:14px;padding:12px;margin-bottom:10px}
+.pr-slot-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.pr-slot-time{font-family:var(--f-head);font-weight:700;font-size:14px;color:var(--pr-text)}
+.pr-slot-occ{font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:20px;background:var(--pr-mahila-bg);color:var(--pr-mahila)}
+.pr-slot-occ.full{background:#E6F4EA;color:#1E7A3D}
+.pr-role-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px dashed var(--pr-border)}
+.pr-role-row:first-of-type{border-top:0}
+.pr-role-label{font-size:12px;color:var(--pr-sub);flex:1;line-height:1.4}
+.pr-role-filled{font-size:12.5px;font-weight:700;color:var(--pr-text)}
+.pr-role-btn{
+  background:var(--pr-gold);color:#fff;border:0;border-radius:10px;
+  padding:6px 11px;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;
+}
+.pr-form label{display:block;font-size:12.5px;color:var(--shai-soft);margin:10px 0 4px}
+.pr-form input{
+  width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;
+  font:inherit;font-size:15px;background:var(--kagad);color:var(--shai);
+}
+.pr-form-submit{
+  width:100%;margin-top:14px;padding:12px;border:0;border-radius:12px;
+  background:var(--pr-gold,#D97706);color:#fff;font:inherit;font-weight:700;font-size:15px;cursor:pointer;
+}
+.pr-form-err{color:#B91C1C;font-size:12px;margin-top:6px;display:none}
 .badge-note{
   display:inline-block;font-size:12.5px;font-weight:600;color:var(--kesari);
   background:rgba(217,83,30,.08);border:1px solid rgba(217,83,30,.25);
@@ -3031,6 +3093,37 @@ footer{text-align:center;margin-top:30px;font-size:14px;color:var(--shai-soft);l
           </div>
 
           <p class="src-badge">टीप — वरील संहिता केंद्राने दिंडोरी प्रणीत सेवामार्गातील पारंपरिक नियमांच्या आधारे स्वतः संकलित करून दिली आहे.</p>
+        </div>
+      </details>
+
+      <!-- अखंड नामजप प्रहरे नोंदणी — collapsible -->
+      <details class="acc dh-acc">
+        <summary>
+          <span class="ai">📋</span>
+          <span class="at"><b>अखंड नामजप प्रहरे नोंदणी</b><i>दि. १७ ते २४ डिसेंबर — प्रहर निवडून सेवेसाठी नाव नोंदवा</i></span>
+          <span class="ac" aria-hidden="true">+</span>
+        </summary>
+        <div class="accbody">
+          <div class="tip-note">⚠️ <b>तात्पुरती सुविधा</b> — ही नोंदणी-यादी सध्या फक्त तुमच्याच फोन/ब्राउझरवर दिसते (डेमो स्वरूप) — ती इतर सेवेकऱ्यांना किंवा केंद्राला दिसत नाही. खरी सेवेकरी-यादी हवी असल्यास प्रत्यक्ष नोंद केंद्रात समन्वयकांकडे करावी.</div>
+          <div id="praharSection">
+            <div class="pr-rules-card">
+              <div class="pr-rules-when">गुरुवार, दि. १७ डिसेंबर स. ८:०० ते गुरुवार, दि. २४ डिसेंबर स. १०:३० वा.</div>
+              <ul class="pr-rules-list">
+                <li>प्रहराच्या किमान १० मिनिटे आधी सेवास्थानी उपस्थित राहावे.</li>
+                <li>पुढील प्रहरातील सेवेकरी आल्यानंतरच त्यांच्याकडे वीणा, पोथी व जपमाळ सुपूर्द करावी.</li>
+                <li>निःस्वार्थ सेवाभाव — या सेवेत वैयक्तिक जपसंख्येची स्वतंत्र नोंद ठेवली जात नाही.</li>
+              </ul>
+              <a class="pr-coord-btn" href="tel:09890402617">📞 समन्वयक — श्री. सचिन वरणे (०९८९०४०२६१७)</a>
+            </div>
+
+            <div class="pr-date-row" id="praharDates"></div>
+            <div class="pr-dept-toggle" id="praharDeptToggle">
+              <button type="button" class="pr-dept-btn mahila active" data-dept="mahila">महिला विभाग<small>स. ८:०० ते रात्री ८:०० — १२ तास</small></button>
+              <button type="button" class="pr-dept-btn purush" data-dept="purush">पुरुष विभाग<small>रात्री ८:०० ते स. ८:०० — १२ तास</small></button>
+            </div>
+
+            <div id="praharSlots"></div>
+          </div>
         </div>
       </details>
 
@@ -8876,6 +8969,172 @@ document.getElementById("bAppShare").addEventListener("click", async (ev)=>{
         countEl.textContent = vahi.counts[key];
         saveVahi();
       });
+    });
+  });
+})();
+
+// अखंड नामजप प्रहरे नोंदणी — डेमो UI (फक्त localStorage, खरी सामायिक यादी नाही)
+(function(){
+  var section = document.getElementById("praharSection");
+  if(!section) return;
+
+  var DATES = [
+    { iso:"2026-12-17", day:"गुरु", date:"१७ डिसें." },
+    { iso:"2026-12-18", day:"शुक्र", date:"१८ डिसें." },
+    { iso:"2026-12-19", day:"शनि", date:"१९ डिसें." },
+    { iso:"2026-12-20", day:"रवि", date:"२० डिसें." },
+    { iso:"2026-12-21", day:"सोम", date:"२१ डिसें." },
+    { iso:"2026-12-22", day:"मंगळ", date:"२२ डिसें." },
+    { iso:"2026-12-23", day:"बुध", date:"२३ डिसें." },
+    { iso:"2026-12-24", day:"गुरु", date:"२४ डिसें." }
+  ];
+  var ROLES = [
+    { key:"veena1", label:"वीणा व अखंड नामजप" },
+    { key:"veena2", label:"वीणा व अखंड नामजप" },
+    { key:"saramrut1", label:"श्री स्वामी चरित्र सारामृत पारायण" },
+    { key:"saramrut2", label:"श्री स्वामी चरित्र सारामृत पारायण" },
+    { key:"naammal1", label:"जपमाळेवर अखंड नामजप" },
+    { key:"naammal2", label:"जपमाळेवर अखंड नामजप" }
+  ];
+
+  function hourLabel(h){
+    var hh = ((h % 24) + 24) % 24;
+    var next = (hh + 1) % 24;
+    function part(x){ return x < 5 ? "पहाटे" : x < 12 ? "सकाळी" : x < 17 ? "दुपारी" : x < 20 ? "सायं." : "रात्री"; }
+    function disp(x){ var d12 = x % 12; return d12 === 0 ? 12 : d12; }
+    return part(hh) + " " + dev(disp(hh)) + ":०० ते " + part(next) + " " + dev(disp(next)) + ":००";
+  }
+
+  function hoursFor(dateIso, dept){
+    if(dateIso === "2026-12-24"){
+      if(dept !== "mahila") return [];
+      return [
+        { start:8, label:"सकाळी ८:०० ते ९:००" },
+        { start:9, label:"सकाळी ९:०० ते १०:३०" }
+      ];
+    }
+    var starts = dept === "mahila"
+      ? [8,9,10,11,12,13,14,15,16,17,18,19]
+      : [20,21,22,23,0,1,2,3,4,5,6,7];
+    return starts.map(function(h){ return { start:h, label:hourLabel(h) }; });
+  }
+
+  var STORE_KEY = "praharNondani.v1";
+  function loadBookings(){
+    try{ return JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); }catch(e){ return {}; }
+  }
+  function saveBookings(obj){
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify(obj)); }catch(e){}
+  }
+  function slotKey(dateIso, dept, start, roleKey){
+    return dateIso + "|" + dept + "|" + start + "|" + roleKey;
+  }
+
+  var state = { date:"2026-12-17", dept:"mahila" };
+
+  var dateRow = document.getElementById("praharDates");
+  var deptToggle = document.getElementById("praharDeptToggle");
+  var slotsBox = document.getElementById("praharSlots");
+
+  function renderDatePills(){
+    dateRow.innerHTML = DATES.map(function(d){
+      return '<button type="button" class="pr-date-pill' + (d.iso === state.date ? " active" : "") + '" data-date="' + d.iso + '">'
+        + '<span>' + d.day + '</span><b>' + d.date + '</b></button>';
+    }).join("");
+  }
+  function renderDeptToggle(){
+    var purushBtn = deptToggle.querySelector('[data-dept="purush"]');
+    var mahilaBtn = deptToggle.querySelector('[data-dept="mahila"]');
+    var is24 = state.date === "2026-12-24";
+    purushBtn.style.display = is24 ? "none" : "";
+    if(is24) state.dept = "mahila";
+    mahilaBtn.classList.toggle("active", state.dept === "mahila");
+    purushBtn.classList.toggle("active", state.dept === "purush");
+  }
+
+  function renderSlots(){
+    var bookings = loadBookings();
+    var hours = hoursFor(state.date, state.dept);
+    slotsBox.innerHTML = hours.map(function(h){
+      var filled = 0;
+      var rolesHtml = ROLES.map(function(r){
+        var key = slotKey(state.date, state.dept, h.start, r.key);
+        var booked = bookings[key];
+        if(booked) filled++;
+        return '<div class="pr-role-row">'
+          + '<span class="pr-role-label">' + r.label + '</span>'
+          + (booked
+            ? '<span class="pr-role-filled">✅ ' + booked.naav + '</span>'
+            : '<button type="button" class="pr-role-btn" data-key="' + key + '" data-role="' + r.label + '" data-hour="' + h.label + '">+ नाव नोंदवा</button>')
+          + '</div>';
+      }).join("");
+      return '<div class="pr-slot-card">'
+        + '<div class="pr-slot-top"><span class="pr-slot-time">' + h.label + '</span>'
+        + '<span class="pr-slot-occ' + (filled === 6 ? " full" : "") + '">' + dev(filled) + '/' + dev(6) + ' जागा भरल्या</span></div>'
+        + rolesHtml
+        + '</div>';
+    }).join("") || '<p class="sintro">या विभागासाठी या दिवशी प्रहरे उपलब्ध नाहीत.</p>';
+  }
+
+  function renderAll(){ renderDatePills(); renderDeptToggle(); renderSlots(); }
+  renderAll();
+
+  dateRow.addEventListener("click", function(e){
+    var btn = e.target.closest(".pr-date-pill");
+    if(!btn) return;
+    state.date = btn.dataset.date;
+    renderAll();
+  });
+  deptToggle.addEventListener("click", function(e){
+    var btn = e.target.closest(".pr-dept-btn");
+    if(!btn || btn.style.display === "none") return;
+    state.dept = btn.dataset.dept;
+    renderAll();
+  });
+
+  slotsBox.addEventListener("click", function(e){
+    var btn = e.target.closest(".pr-role-btn");
+    if(!btn) return;
+    var key = btn.dataset.key;
+    var sheet = document.getElementById("bsheet");
+    var titleEl = document.getElementById("bsheetTitle");
+    var subEl = document.getElementById("bsheetSub");
+    var bodyEl = document.getElementById("bsheetBody");
+    if(!sheet) return;
+    titleEl.textContent = "प्रहर सेवा नोंदणी";
+    subEl.textContent = btn.dataset.hour + " — " + btn.dataset.role;
+    bodyEl.innerHTML =
+      '<form class="pr-form" id="praharForm">'
+      + '<label for="prNaav">सेवेकऱ्याचे पूर्ण नाव</label>'
+      + '<input type="text" id="prNaav" required>'
+      + '<label for="prMobile">मोबाईल क्रमांक (१० अंकी)</label>'
+      + '<input type="tel" id="prMobile" inputmode="numeric" maxlength="10" required>'
+      + '<p class="pr-form-err" id="prFormErr"></p>'
+      + '<button type="submit" class="pr-form-submit">प्रहर सेवा निश्चित करा</button>'
+      + '</form>';
+    sheet.hidden = false;
+    requestAnimationFrame(function(){ sheet.classList.add("open"); document.getElementById("prNaav")?.focus(); });
+
+    document.getElementById("praharForm").addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var naav = document.getElementById("prNaav").value.trim();
+      var mobile = document.getElementById("prMobile").value.trim();
+      var errEl = document.getElementById("prFormErr");
+      if(!naav){ errEl.textContent = "कृपया नाव टाका."; errEl.style.display = "block"; return; }
+      if(!/^[0-9]{10}$/.test(mobile)){ errEl.textContent = "कृपया १० अंकी मोबाईल क्रमांक टाका."; errEl.style.display = "block"; return; }
+      var bookings = loadBookings();
+      bookings[key] = { naav:naav, mobile:mobile, ts:Date.now() };
+      saveBookings(bookings);
+      sheet.classList.remove("open");
+      setTimeout(function(){ sheet.hidden = true; }, 280);
+      renderSlots();
+      var toast = document.getElementById("softToast");
+      if(toast){
+        toast.textContent = "🙏 " + naav + " — तुमची प्रहर सेवा नोंदली गेली!";
+        toast.classList.add("show");
+        clearTimeout(toast._t);
+        toast._t = setTimeout(function(){ toast.classList.remove("show"); }, 2600);
+      }
     });
   });
 })();
