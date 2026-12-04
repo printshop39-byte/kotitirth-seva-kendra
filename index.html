@@ -731,9 +731,6 @@ html[data-theme="dark"] .tabs{background:rgba(36,32,24,.92)}
 }
 
 /* ---------- उत्सव व परंपरा ---------- */
-#utsav .row b{font-size:14.5px;line-height:1.45}
-#utsav .row span{font-size:14px;white-space:nowrap;text-align:right}
-#utsav .row span i{font-style:normal;display:block;font-size:12.5px;font-weight:500;color:var(--shai-soft);margin-top:1px}
 .guru{margin-top:20px;padding-top:18px;border-top:1px dashed var(--line);text-align:center}
 .gt{font-family:var(--f-head);font-size:17px;color:var(--kesari)}
 .gh{font-size:15px;color:var(--shai-soft);margin:2px 0 14px}
@@ -945,6 +942,19 @@ html[data-theme="dark"] .tabs{background:rgba(36,32,24,.92)}
 .row span{font-size:15px;color:var(--kumkum);font-weight:600;text-align:right}
 .row.row-today{background:rgba(233,168,18,.24);box-shadow:inset 3px 0 0 var(--haldi)}
 html[data-theme="dark"] .row.row-today{background:rgba(212,168,75,.20)}
+
+/* ---------- वार्षिक उत्सव — कार्यक्रम कार्ड (तिथी/महिना स्पष्ट उतरंड) ---------- */
+.utsav-row{
+  flex-direction:column;align-items:flex-start;gap:6px;
+  padding:13px 16px;border-left:3px solid var(--kesari);border-radius:10px;
+}
+.utsav-row b{font-family:var(--f-head);font-size:16px;font-weight:700;color:var(--kumkum);line-height:1.4}
+.utsav-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.utsav-meta .utsav-tithi{font-size:13.5px;font-weight:600;color:var(--kesari);text-align:left}
+.utsav-meta .utsav-month{
+  font-size:12px;font-weight:700;color:#fff;background:var(--kumkum);
+  padding:2px 10px;border-radius:20px;
+}
 .note{font-size:14px;color:var(--shai);font-weight:600;margin-top:12px}
 
 /* ---------- वचन ---------- */
@@ -7082,7 +7092,10 @@ function applyScriptureHashRoute(){
 
 // वार्षिक उत्सव
 document.getElementById("utsav").innerHTML = KENDRA.utsav.map(u =>
-  `<div class="row"><b>${u.n}</b><span>${u.t}${u.m ? `<i>${u.m}</i>` : ""}</span></div>`).join("");
+  `<div class="row utsav-row">
+    <b>${u.n}</b>
+    <span class="utsav-meta"><span class="utsav-tithi">${u.t}</span>${u.m ? `<span class="utsav-month">${u.m}</span>` : ""}</span>
+  </div>`).join("");
 
 // परंपरा
 document.getElementById("parampara").innerHTML = KENDRA.parampara.map(p =>
