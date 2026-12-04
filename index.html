@@ -532,7 +532,7 @@ html[data-theme="dark"] .shkaryakram .c-orange{color:#F6B36B}
   background:rgba(233,168,18,.10);color:var(--shai);box-shadow:none;
   border-radius:12px;padding:14px 16px;
 }
-.statuscard .now .lbl{opacity:.55}
+.statuscard .now .lbl{opacity:1;color:var(--shai-soft)}
 
 /* पत्ता */
 .patta{margin-top:10px;text-align:center;font-size:15.5px;line-height:1.6;color:var(--shai-soft)}
@@ -603,7 +603,8 @@ section[data-subpanel] > h2{margin-top:4px}
   .subtabs{ display:grid; grid-template-columns:1fr 1fr; gap:6px; }
   .subtabs button{ padding:12px 6px; }
 }
-.pane:focus{outline:none}
+.pane:focus:not(:focus-visible){outline:none}
+.pane:focus-visible{outline:3px solid var(--haldi);outline-offset:-3px}
 
 /* ---------- तळाचे टॅब + गूई सूचक ---------- */
 .tabs{
@@ -1340,7 +1341,7 @@ html[data-theme="dark"] .shr b{color:#F0A060}
 html[data-theme="dark"] .shr span{color:#E3D5C0}
 .shr u{text-decoration:none;font-weight:700;color:#9A3412}
 html[data-theme="dark"] .shr u{color:#F0A060}
-.shr i{font-style:normal;color:#8A7355;font-size:11.5px}
+.shr i{font-style:normal;color:#4A3B22;font-size:11.5px}
 html[data-theme="dark"] .shr i{color:#B8A994}
 @media (min-width:640px){
   .saptahHero-table{display:grid; grid-template-columns:1fr 1fr; gap:10px}
@@ -1848,7 +1849,7 @@ footer{text-align:center;margin-top:30px;font-size:14px;color:var(--shai-soft);l
   </div>
 
   <div class="reader-bar" id="readerBar" role="toolbar" aria-label="वाचन सोयी">
-    <button type="button" id="fsUp" aria-label="अक्षरे मोठी करा">A+ मोठी अक्षरे</button>
+    <button type="button" id="fsUp">A+ मोठी अक्षरे</button>
     <button type="button" id="voiceBtn" aria-pressed="false" aria-label="मराठी आवाजाने पाठ शोधा">🔊 आवाज</button>
     <button type="button" id="saptahReopenBtn" hidden>📜 निमंत्रण फलक पहा</button>
     <div class="rb-more-wrap">
@@ -1897,7 +1898,7 @@ footer{text-align:center;margin-top:30px;font-size:14px;color:var(--shai-soft);l
     </div>
     <!-- पितृपक्ष श्राद्ध तिथी — तात्पुरता, २७ सप्टें ते १० ऑक्टो २०२६ (अमावास्येपर्यंत) दिसतो, नंतर आपोआप लपेल -->
     <div class="card" id="pitrupakshaHomeCard" hidden>
-      <img src="assets/images/pitrupaksha-shraddha-tithi-2026.jpg" alt="पितृपक्ष श्राद्ध तिथी — २७ सप्टेंबर ते १० ऑक्टोबर २०२६, अखिल भारतीय श्री स्वामी समर्थ गुरुपीठ त्र्यंबकेश्वर" style="width:100%;border-radius:14px;display:block">
+      <img loading="lazy" decoding="async" src="assets/images/pitrupaksha-shraddha-tithi-2026.jpg" alt="पितृपक्ष श्राद्ध तिथी — २७ सप्टेंबर ते १० ऑक्टोबर २०२६, अखिल भारतीय श्री स्वामी समर्थ गुरुपीठ त्र्यंबकेश्वर" style="width:100%;border-radius:14px;display:block">
       <p class="note" id="pitrupakshaTodayNote"></p>
       <p class="note">अधिक माहिती व पितरांची सेवा — 'कार्यक्रम' या विभागात पाहा.</p>
     </div>
@@ -2270,7 +2271,7 @@ footer{text-align:center;margin-top:30px;font-size:14px;color:var(--shai-soft);l
           <span class="ac" aria-hidden="true">+</span>
         </summary>
         <div class="accbody">
-          <img src="assets/images/vasubaras-gopuja.jpg" alt="गोवत्स द्वादशी (वसुबारस) — गाय व वासराची पूजा" style="width:100%;max-width:420px;display:block;margin:0 auto;border-radius:12px">
+          <img loading="lazy" decoding="async" src="assets/images/vasubaras-gopuja.jpg" alt="गोवत्स द्वादशी (वसुबारस) — गाय व वासराची पूजा" style="width:100%;max-width:420px;display:block;margin:0 auto;border-radius:12px">
           <div class="info-grid">
             <div class="info-card"><span class="ic">🐄</span><b>सवत्स गोमाता पूजन</b><p>वसुबारसच्या सायंकाळी सवत्स गायीची (वासरासह) पूजा करावी. तिच्या पायावर अर्घ्य देऊन, ओवाळून पंचोपचार पूजा करावी. नंतर तिला उडदाचे वडे व नैवेद्य खाऊ घालावा.</p></div>
             <div class="info-card"><span class="ic">🪔</span><b>दीपोत्सवारंभ व सजावट</b><p>या दिवसापासून दीपोत्सव सुरू होतो. त्यामुळे दारासमोर आकाशकंदील लावावा. दाराजवळ, तुळशीजवळ रांगोळी काढावी. दिवे (पणत्या) लावावेत.</p></div>
@@ -2287,7 +2288,7 @@ footer{text-align:center;margin-top:30px;font-size:14px;color:var(--shai-soft);l
           <span class="ac" aria-hidden="true">+</span>
         </summary>
         <div class="accbody">
-          <img src="assets/images/shripad-shrivallabh.jpg" alt="भगवान श्रीपाद श्रीवल्लभ" style="width:100%;max-width:320px;display:block;margin:0 auto;border-radius:12px">
+          <img loading="lazy" decoding="async" src="assets/images/shripad-shrivallabh.jpg" alt="भगवान श्रीपाद श्रीवल्लभ" style="width:100%;max-width:320px;display:block;margin:0 auto;border-radius:12px">
           <div class="story-quote">🪔 <b>अवतार स्वरूप व निजधामगमन</b> — गुरुद्वादशी म्हणजे भगवान श्रीपाद श्रीवल्लभ यांचा निजधामगमनाचा, नवा अवतार धारण करण्याचा दिवस आहे.</div>
           <div class="action-box">
             <b>⏰ गुरुद्वादशी उत्सव विहित दिनक्रम</b>
@@ -2314,7 +2315,7 @@ footer{text-align:center;margin-top:30px;font-size:14px;color:var(--shai-soft);l
         </summary>
         <div class="accbody">
           <p><b>🌿 आरोग्याची देवता भगवान श्री धन्वंतरी पूजन</b> — या दिवशी धन्वंतरी देवतेचे पूजन करावे. धन्वंतरी ही आरोग्याची देवता आहे. धन्वंतरीचा फोटो घरात मांडून पंचोपचार पूजा करावी व धन्वंतरी मंत्राचा १ माळ जप करावा.</p>
-          <img src="assets/images/dhanvantari-devata.webp" alt="भगवान धन्वंतरी — आरोग्याची देवता, एका हातात अमृतकलश" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px">
+          <img loading="lazy" decoding="async" src="assets/images/dhanvantari-devata.webp" alt="भगवान धन्वंतरी — आरोग्याची देवता, एका हातात अमृतकलश" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px">
           <p>धन्वंतरीच्या प्रतिमेला फुलांचा हार घालावा, तुळस वहावी, नैवेद्य दाखवावा. धन्वंतरीच्या उपासनेबरोबर घरगुती आयुर्वेद ग्रंथाचे वाचन करावे. दीर्घायुष्य व उत्तम आरोग्यासाठी प्रार्थना करावी. धन्वंतरी हे आरोग्याचे अधिष्ठात्री दैवत असल्याने त्यांच्या सेवेमुळे दीर्घायुष्य व आरोग्य लाभते.</p>
           <p><b>❋ धन्वंतरी जप मंत्र</b> (१ माळ) —</p>
           <blockquote class="mq"><b>ॐ धन्वंतरये नमः ॥</b></blockquote>
@@ -2332,7 +2333,7 @@ footer{text-align:center;margin-top:30px;font-size:14px;color:var(--shai-soft);l
           <div class="action-box">
             <b>🪔 सायंकाळचा विशेष विधी — यमदीपदान</b>
             <p style="margin:0 0 10px">या दिवशी सायंकाळी कणकेचा एक मोठा दिवा किंवा मातीची पणती घ्यावी. त्यात तेल व वात घालून तो घराच्या बाहेर दक्षिणेला (दिव्याची ज्योत दक्षिणेला करावी) पेटवून ठेवावा व दक्षिण दिशेला तोंड करून व हात जोडून यमराजाचा मंत्र म्हणावा व त्याला नमस्कार करावा.</p>
-            <img src="assets/images/yamadeepdan-puja.webp" alt="यमदीपदान पूजा — कणकेच्या दिव्यात तेल व वात घालून प्रज्वलित केलेली ज्योत" style="width:100%;max-width:360px;display:block;margin:10px auto;border-radius:12px">
+            <img loading="lazy" decoding="async" src="assets/images/yamadeepdan-puja.webp" alt="यमदीपदान पूजा — कणकेच्या दिव्यात तेल व वात घालून प्रज्वलित केलेली ज्योत" style="width:100%;max-width:360px;display:block;margin:10px auto;border-radius:12px">
             <blockquote class="mq" style="margin:10px 0 0"><b>मृत्युना दण्डपाशाभ्यां कालेन शामया सहा ।<br>त्रयोदशां दीपदानात् सूर्यजः प्रीयतां मम ॥</b></blockquote>
           </div>
           <p class="src-badge">मसुदा — केंद्राने पाठवलेल्या मासिक अंकाच्या फोटोंवरून जसेच्या तसे उतरवले ('भारतीय संस्कृती व्रत-वैकल्ये', नोव्हेंबर २०२६, पृ. २४). टीप — वरील "संपूर्ण मंत्र" हा केंद्राच्या पोथीबाहेरील सर्वसाधारण पारंपरिक धन्वंतरी मंत्र आहे (बुकलेटमध्ये फक्त "१ माळ जप करावा" एवढाच उल्लेख आहे).</p>
@@ -2347,7 +2348,7 @@ footer{text-align:center;margin-top:30px;font-size:14px;color:var(--shai-soft);l
           <span class="ac" aria-hidden="true">+</span>
         </summary>
         <div class="accbody">
-          <img src="assets/images/narak-chaturdashi-krishna.jpg" alt="नरक चतुर्दशी — भगवान श्रीकृष्णाने नरकासुराचा वध केला" style="width:100%;max-width:320px;display:block;margin:0 auto;border-radius:12px">
+          <img loading="lazy" decoding="async" src="assets/images/narak-chaturdashi-krishna.jpg" alt="नरक चतुर्दशी — भगवान श्रीकृष्णाने नरकासुराचा वध केला" style="width:100%;max-width:320px;display:block;margin:0 auto;border-radius:12px">
           <div class="story-quote">🚩 <b>जगातील पहिला सामुदायिक स्त्रीमुक्ती दिन</b> — नरकासुराने पळवून नेलेल्या सोळा हजार स्त्रियांना नरकासुराला ठार मारून श्रीकृष्णाने मुक्त केले व त्याच दिवशी त्यांचे पालकत्व घेतले व त्यांना सन्मानाचे जीवन प्राप्त करून दिले. यातून जगातील तमाम मानवास आदर्श घालून दिला आहे की, आपल्या देशात स्त्री भ्रष्ट होते म्हणजे देश भ्रष्ट होतो, असे समजले जाते. व्यासांनी, पूर्वजांनी या स्मृतीप्रित्यर्थ हा दिवाळीचा सण सुरू केला.</div>
           <p><b>🪔 उत्सव, स्नान व श्रीकृष्ण पूजन</b> — उत्सव म्हणून पहाटे उठून स्नान करायचे असते. या दिवशी सर्व सेवेकरी भगिनींनी श्रीकृष्णाच्या फोटोस पूजा करून हार घालावा. नैवेद्य दाखवावा व कृतज्ञतापूर्वक त्या भगवानाच्या अगाध लीलांचे कार्यकारण भावात्मक चिंतन, मनन करावे.</p>
           <div class="action-box">
@@ -2376,7 +2377,7 @@ footer{text-align:center;margin-top:30px;font-size:14px;color:var(--shai-soft);l
           <span class="badge-note">⏰ पूजनारंभ — सायं. ५:३० वाजता (तुळशी पूजनाने सुरुवात)</span>
           <div class="stage-tag">टप्पा १ · तयारी व साहित्य</div>
           <p><b>❋ पूजा मांडणी</b></p>
-          <img src="assets/images/lakshmi-kuber-pujan-mandani.webp" alt="लक्ष्मी-कुबेर पूजा मांडणी — लक्ष्मीनारायण फोटो, गज लक्ष्मी, कुलदेवतेचा टाक, सोने-चांदी-नोटा, जोडपानावर कुलदेवतेची व कुबेराची सुपारी, खोबरे वाटीत लाह्या-बताशे-खडीसाखर, लक्ष्मीचे नाणे, नारळ व नवीन केरसुणी — सर्व वस्तूंची नावे फोटोत लेबल केलेली" style="width:100%;max-width:420px;display:block;margin:0 auto;border-radius:12px">
+          <img loading="lazy" decoding="async" src="assets/images/lakshmi-kuber-pujan-mandani.webp" alt="लक्ष्मी-कुबेर पूजा मांडणी — लक्ष्मीनारायण फोटो, गज लक्ष्मी, कुलदेवतेचा टाक, सोने-चांदी-नोटा, जोडपानावर कुलदेवतेची व कुबेराची सुपारी, खोबरे वाटीत लाह्या-बताशे-खडीसाखर, लक्ष्मीचे नाणे, नारळ व नवीन केरसुणी — सर्व वस्तूंची नावे फोटोत लेबल केलेली" style="width:100%;max-width:420px;display:block;margin:0 auto;border-radius:12px">
           <p><b>❋ पूजा साहित्य</b> — गंध, अक्षता, हळदी-कुंकू, फुले (शक्यतो पांढरी रुई, पांढरी जास्वंदी, पांढरी शेवंती, पांढरी कन्हेर, झेंडू इ.) तुळशी पत्र, निरांजन, धूप, नागवेलीची पाने, खारीक, बदाम, नाणे, पाण्याचा तांब्या, नैवेद्यासाठी पुरणपोळी, साळीच्या लाह्या, बत्ताशे, गूळ, धने यांचा नैवेद्य, फराळाचे पदार्थ, फळे, रांगोळी इ. (श्रीगुरुपीठ सिद्ध-श्रीयंत्र (श्रीचक्राज यंत्र) (श्रीयंत्र कागदी असेल तरी चालेल), श्रीगुरुपीठ सिद्ध-लक्ष्मी-कुबेर यंत्र)</p>
           <p><b>❋ ग्रंथ</b> — नित्यसेवा, श्री दुर्गा सप्तशती, श्री स्वामी समर्थ सेवा मासिक अंक, श्री विष्णुसहस्रनाम व श्री ललिता सहस्रनाम ग्रंथ, नवीन वर्षाची दिनदर्शिका (कॅलेंडर) व नवीन वर्षाची स्मरणिका (डायरी) इ.</p>
           <p><b>❋ पूजा मांडणी व पूर्वतयारी</b></p>
@@ -2503,7 +2504,7 @@ footer{text-align:center;margin-top:30px;font-size:14px;color:var(--shai-soft);l
             <div class="info-card"><span class="ic">🪔</span><b>महासती सावित्री स्मरण व औक्षण</b><p>सत्यवान सावित्रीची कथा सर्वांना विदित आहेच. या दिवशी महासती पातिव्रत्य धर्माचे स्मरण म्हणून पत्नीने पतीस अभ्यंगस्नान घालावे व औक्षण करावे. औक्षण करावयाची पद्धत यज्ञविधीमध्ये दिली आहे. सकाळी पतीचे पूजन करून त्यांचे चरणतीर्थ घ्यावे. बलिप्रतिपदेस दिवाळीचा पाडवा म्हणतात.</p></div>
             <div class="info-card"><span class="ic">🐄</span><b>गोवर्धन अन्नकूट व वहीपूजन</b><p>अन्नाच्या ढीगावर गोपाळकृष्ण ठेवून त्यांची पूजा करावी. गाय म्हणजे लक्ष्मी व खोंड म्हणजे कुबेर समजून त्यांची पूजा करावी. नव्या वहीची पूजा करून जमा-खर्च लिहिण्यास सुरुवात करावी.</p></div>
           </div>
-          <img src="assets/images/balipratipada-govardhan.webp" alt="बलिप्रतिपदा — गाय व बैल (खोंड) यांची पूजा, लक्ष्मी-कुबेराचे प्रतीक" style="width:100%;max-width:320px;display:block;margin:0 auto;border-radius:12px">
+          <img loading="lazy" decoding="async" src="assets/images/balipratipada-govardhan.webp" alt="बलिप्रतिपदा — गाय व बैल (खोंड) यांची पूजा, लक्ष्मी-कुबेराचे प्रतीक" style="width:100%;max-width:320px;display:block;margin:0 auto;border-radius:12px">
           <p><b>📿 पाडवा विशेष विहित सेवा सूची</b></p>
           <div class="mantra-grid">
             <div class="mantra-chip"><span>श्री स्वामी समर्थ मंत्र</span><span class="cnt">१ माळ</span></div>
@@ -2532,7 +2533,7 @@ footer{text-align:center;margin-top:30px;font-size:14px;color:var(--shai-soft);l
           <span class="ac" aria-hidden="true">+</span>
         </summary>
         <div class="accbody">
-          <img src="assets/images/bhaubeej-yamadvitiya.webp" alt="यमद्वितीया (भाऊबीज) — बहीण भावाला ओवाळताना" style="width:100%;max-width:320px;display:block;margin:0 auto;border-radius:12px">
+          <img loading="lazy" decoding="async" src="assets/images/bhaubeej-yamadvitiya.webp" alt="यमद्वितीया (भाऊबीज) — बहीण भावाला ओवाळताना" style="width:100%;max-width:320px;display:block;margin:0 auto;border-radius:12px">
           <div class="action-box">
             <b>🌸 आजची विशेष सेवा</b>
             <p style="margin:0">या दिवशी भावाने बहिणीच्या हातचे खावे. बहिणीने भावाला ओवाळावे.</p>
@@ -2600,7 +2601,7 @@ footer{text-align:center;margin-top:30px;font-size:14px;color:var(--shai-soft);l
           <span class="ac" aria-hidden="true">+</span>
         </summary>
         <div class="accbody">
-          <img src="assets/images/prabodhini-ekadashi.webp" alt="ॐ नमो भगवते वासुदेवाय — पंढरपूरचे श्री विठ्ठल मंदिर" style="width:100%;max-width:480px;display:block;margin:0 auto;border-radius:12px">
+          <img loading="lazy" decoding="async" src="assets/images/prabodhini-ekadashi.webp" alt="ॐ नमो भगवते वासुदेवाय — पंढरपूरचे श्री विठ्ठल मंदिर" style="width:100%;max-width:480px;display:block;margin:0 auto;border-radius:12px">
           <p><b>❋ जप मंत्र</b> (११ माळा) — भगवान पांडुरंगाच्या मंत्राचा जप करावा —</p>
           <blockquote class="mq"><b>ॐ नमो भगवते वासुदेवाय ॥</b></blockquote>
           <p>(ध्यान — <b>श्री वत्सं धारयं । वक्षे मुक्तामाला षडाक्षरं ॥</b>)</p>
@@ -2633,7 +2634,7 @@ footer{text-align:center;margin-top:30px;font-size:14px;color:var(--shai-soft);l
           <span class="ac" aria-hidden="true">+</span>
         </summary>
         <div class="accbody">
-          <img src="assets/images/tulsi-vivah.webp" alt="तुळशी विवाह — तुळशी वृंदावन व बाळकृष्णाचा विवाह सोहळा" style="width:100%;max-width:360px;display:block;margin:0 auto;border-radius:12px">
+          <img loading="lazy" decoding="async" src="assets/images/tulsi-vivah.webp" alt="तुळशी विवाह — तुळशी वृंदावन व बाळकृष्णाचा विवाह सोहळा" style="width:100%;max-width:360px;display:block;margin:0 auto;border-radius:12px">
           <p>आपली संस्कृती मानवतेवर, सृष्टीवर प्रेम करणारी आहे. चराचर सोयरे व्हावेत अशी अपेक्षा ज्ञानदेवांनी व्यक्त केली आहे. वनस्पती, वृक्ष प्रेम हा त्यातील एक भाग. तुळस ही एक अत्यंत उपयुक्त वनस्पती आहे. हिंदू स्त्रियांना तुळशीच्या पूजेचे महत्त्व फार वाटते. तुळस आरोग्यदायक औषधी वनस्पती आहे. दारात तुळशी वृंदावन असणे ही हिंदू घर असल्याची महत्त्वाची खूण मानली जाते. अनेकजण तुळसी विवाह हा सण दिवाळीचाच एक भाग समजून तितक्याच उत्साहाने साजरा करतात.</p>
           <p>कार्तिक शु. एकादशीपासून ते कार्तिक शु. पौर्णिमेपर्यंत प्रत्येक केंद्रात तुळसी विवाह करतात. या वेळेस विवाहातील सर्व विधी वाड:निश्चयापासून लाजाहोम, सप्तपदी वगैरे सारे सोपस्कार, विवाह संस्कार करावेत. तुळसी विवाहामुळे घरातील मुला-मुलींचे अडलेले विवाह लवकर होतात असे आपल्या श्री स्वामी समर्थ केंद्रातील सेवेच्या अनुभवातून आढळले आहे. तरी विवाहाचा प्रश्न असणाऱ्यांनी ही सेवा अवश्य करावी.</p>
           <div class="info-grid">
@@ -2661,7 +2662,7 @@ footer{text-align:center;margin-top:30px;font-size:14px;color:var(--shai-soft);l
           <span class="ac" aria-hidden="true">+</span>
         </summary>
         <div class="accbody">
-          <img src="assets/images/tripurari-purnima-deepotsav.webp" alt="त्रिपुरारी पौर्णिमा — शिवमंदिरात पौर्णिमेच्या चंद्राखाली दीपोत्सव" style="width:100%;max-width:480px;display:block;margin:0 auto;border-radius:12px">
+          <img loading="lazy" decoding="async" src="assets/images/tripurari-purnima-deepotsav.webp" alt="त्रिपुरारी पौर्णिमा — शिवमंदिरात पौर्णिमेच्या चंद्राखाली दीपोत्सव" style="width:100%;max-width:480px;display:block;margin:0 auto;border-radius:12px">
           <p>या दिवशी भगवान शंकराने त्रिपुरासुराचा वध केला. या विजयाचे प्रतीक म्हणून या दिवशी भगवान शंकराच्या मंदिरात दीपोत्सव साजरा केला जातो. या दिवशी केंद्रात आपण भगवान श्री स्वामी समर्थ महाराजांची, भगवान महादेवाची स्वरूपात पूजा करून सेवा करावयाची आहे. या दिवशी सायंकाळी केंद्रात प्रत्येक महिला सेवेकऱ्यांनी शुध्द तुपात भिजवलेल्या ७५० वाती पेटवून दीपोत्सव साजरा करावयाचा आहे तसेच सायंकाळी नेहमीच्या आरत्यांबरोबर महादेवाची आरतीही करावी.</p>
           <p><b>📖 त्रिपुरासुर वधाची कथा</b></p>
           <p>पौराणिक कथेनुसार, तारकासूर नावाच्या बलाढ्य राक्षसाचे तारकाक्ष, कमलाक्ष आणि विद्युन्माली नावाचे तीन बलाढ्य पुत्र होते. त्यांनी कठोर तपश्चर्या करून ब्रह्मदेवाकडून वर मिळवला आणि अंतराळात फिरणारी सोन्याची, चांदीची आणि लोखंडाची अशी तीन नगरे (त्रिपुर) निर्माण केली.</p>
@@ -2698,7 +2699,7 @@ footer{text-align:center;margin-top:30px;font-size:14px;color:var(--shai-soft);l
           <span class="ac" aria-hidden="true">+</span>
         </summary>
         <div class="accbody">
-          <img src="assets/images/kartik-swami-murti.jpg" alt="भगवान कार्तिक स्वामी (षण्मुख) यांची प्राचीन मूर्ती" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px">
+          <img loading="lazy" decoding="async" src="assets/images/kartik-swami-murti.jpg" alt="भगवान कार्तिक स्वामी (षण्मुख) यांची प्राचीन मूर्ती" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px">
           <p>भगवान कार्तिकेय (कार्तिक स्वामी / मुरुगन / स्कंद) हे देवसेनापती असून ते ज्ञान, शौर्य, बल आणि विजयाचे प्रतीक मानले जातात. विशेषतः कार्तिक पौर्णिमेच्या दिवशी कार्तिक स्वामींचे दर्शन आणि पूजन करणे अत्यंत फलदायी व पुण्यकारक मानले जाते.</p>
           <p><b>❋ पूजा पद्धत</b></p>
           <p>१) <b>दर्शन व सन्मान</b> — केंद्रात ठेवलेल्या भगवान श्री कार्तिक स्वामींच्या फोटोचे दर्शन घेऊन हार, नारळ व खडीसाखर ठेवून सन्मान करावा.</p>
@@ -2720,7 +2721,7 @@ footer{text-align:center;margin-top:30px;font-size:14px;color:var(--shai-soft);l
           <span class="ac" aria-hidden="true">+</span>
         </summary>
         <div class="accbody">
-          <img src="assets/images/kalbhairav-murti.jpg" alt="श्री कालभैरव — काळ्या पाषाणातील उग्र मूर्ती, हातात त्रिशूळ व डमरू" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px">
+          <img loading="lazy" decoding="async" src="assets/images/kalbhairav-murti.jpg" alt="श्री कालभैरव — काळ्या पाषाणातील उग्र मूर्ती, हातात त्रिशूळ व डमरू" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px">
           <p>⏳ <b>जन्मकाळ</b> (दुपारी १२:००) — भगवान श्री कालभैरवांचा जन्म झाला.</p>
           <p>🙏 <b>विशेष सेवा</b> (दुपारी ४:०० नंतर) — श्री कालभैरवांचा मान-सन्मान करून पुढीलप्रमाणे विनंती करावी —</p>
           <p><b>🙏 सेवेकऱ्यांची प्रार्थना</b></p>
@@ -4510,7 +4511,7 @@ footer{text-align:center;margin-top:30px;font-size:14px;color:var(--shai-soft);l
         <div class="accbody">
           <p>या काळाला पितृपक्ष म्हणतात. मृत झालेले पूर्वज या महालय काळात पृथ्वीवर येतात. त्यांच्या तिथीस जव, तीळ, हवन, पिंडदान, हिरण्यदान त्यांच्या नावाने करावे. सज्जनास जेवू घालावे.</p>
           <p><b>पितृपक्ष श्राद्ध तिथी — २७ सप्टेंबर ते १० ऑक्टोबर</b></p>
-          <img src="assets/images/pitrupaksha-shraddha-tithi-2026.jpg" alt="पितृपक्ष श्राद्ध तिथी — २७ सप्टेंबर ते १० ऑक्टोबर २०२६, अखिल भारतीय श्री स्वामी समर्थ गुरुपीठ त्र्यंबकेश्वर" style="width:100%;border-radius:14px;display:block">
+          <img loading="lazy" decoding="async" src="assets/images/pitrupaksha-shraddha-tithi-2026.jpg" alt="पितृपक्ष श्राद्ध तिथी — २७ सप्टेंबर ते १० ऑक्टोबर २०२६, अखिल भारतीय श्री स्वामी समर्थ गुरुपीठ त्र्यंबकेश्वर" style="width:100%;border-radius:14px;display:block">
           <p class="src-badge">स्रोत: अखिल भारतीय श्री स्वामी समर्थ गुरुपीठ, त्र्यंबकेश्वर (नाशिक) — केंद्राने पाठवलेला फलक.</p>
           <p>पितृस्तुती पठण करावी. तसेच या दिवशी व प्रत्येक अमावास्येला दुपारी बारा वाजता एका पोळीवर थोडा भात, थोडे तूप, ५-७ काळे तिळाचे दाणे घेऊन खालील मंत्र दक्षिणाभिमुख बसून १ माळ जप करून अंती त्या माळेचा स्पर्श त्या भातास करणे. यामुळे अघोर पितरांनाही सद्गती लाभते.</p>
           <blockquote class="mq">मध्वः सोमास्याधिना मदाय प्रत्नो होता विवासते वाम् ।<br>बर्हिष्मती रतिर्विश्रिता गीरिषा यांत नासत्योप वाजैः ॥</blockquote>
@@ -4615,8 +4616,8 @@ footer{text-align:center;margin-top:30px;font-size:14px;color:var(--shai-soft);l
         <div class="accbody">
           <p>भारतातील तमाम हिंदूंची कुलदेवी पार्वती मातोश्री आहे. त्यांची विशेष सेवा वर्षातून दोन वेळा नवरात्राच्या स्वरूपात करण्याची पद्धत आहे (चैत्र नवरात्र व आश्विन नवरात्र). नवरात्राच्या प्रथम दिवशी शेतातून काळी माती पाटीभर आपल्या घरात आणावी. त्या मातीमध्ये गहू मिसळून ती आपल्या देव्हाऱ्याजवळ बांबूच्या पाटात (टोपलीत) ठेवावी. त्यावर कलश स्थापावा, कलशावर पूर्णपात्र ठेवावे व पूर्णपात्रातील तांदळावर घरातील कुलदेवीचा टाक ठेवावा. बाकी सर्व देव-देवता देव्हाऱ्यात ठेवाव्या. त्यांना घंटी बसवू नये, फक्त देवीचा टाक घंटी बसवावा. नागवेलीच्या नऊ पानांची माळ बांधावी. नऊ दिवस देवीच्या टाकाची लांबून पंचोपचार पूजा करावी. घटाला दररोज एक एक फुल माळ फुलांची वाढवावी. घरातील सर्वांनी नऊ दिवस रोज किमान १ माळ नवार्णव मंत्र व नऊ दिवसांत १४ किंवा २१ पारायणे श्री दुर्गा सप्तशती या ग्रंथाचे करावे. कुलस्त्रीने शक्यतो नऊ दिवस उपवास करावेत. कुलाचाराप्रमाणे सप्तमी, अष्टमी व नवरात्रीला फुलोरा करावा. नवरात्रात आठ वर्षांच्या आतील कुमारिकांचे पूजनही करतात.</p>
           <p><b>❋ शारदीय नवरात्र घटस्थापना विधी</b></p>
-          <img src="assets/images/ghatasthapana-labeled-diagram.jpg" alt="घटस्थापना मांडणी — तांबूल, कुलदेवतेचा टाक, नागलीच्या पानांची माळ, मातीचा घट, धान्य (गहू), शंख, विडा, घंटी, दगडी दिवा" style="width:100%;max-width:360px;display:block;margin:0 auto;border-radius:12px">
-          <img src="assets/images/ghatasthapana-diagram.webp" alt="घटस्थापना — नारळ, आंब्याची पाने, दूर्वा, फुले यांनी सजवलेली टोपली, गहू व कलशावर देवीची मूर्ती ठेवलेले तांदळाचे भांडे" style="width:100%;max-width:360px;display:block;margin:8px auto 0;border-radius:12px">
+          <img loading="lazy" decoding="async" src="assets/images/ghatasthapana-labeled-diagram.jpg" alt="घटस्थापना मांडणी — तांबूल, कुलदेवतेचा टाक, नागलीच्या पानांची माळ, मातीचा घट, धान्य (गहू), शंख, विडा, घंटी, दगडी दिवा" style="width:100%;max-width:360px;display:block;margin:0 auto;border-radius:12px">
+          <img loading="lazy" decoding="async" src="assets/images/ghatasthapana-diagram.webp" alt="घटस्थापना — नारळ, आंब्याची पाने, दूर्वा, फुले यांनी सजवलेली टोपली, गहू व कलशावर देवीची मूर्ती ठेवलेले तांदळाचे भांडे" style="width:100%;max-width:360px;display:block;margin:8px auto 0;border-radius:12px">
           <p>❋ श्री स्वामी स्तवन व एक माळ श्री स्वामी समर्थ जप.</p>
           <p>❋ <b>'ॐ सर्व मंगल मांगल्ये, शिवे सर्वार्थ साधिके, शरण्ये त्र्यंबके गौरी नारायणी नमोऽस्तुते।'</b> हा मंत्र म्हणत पुरुषांनी अष्टगंध व महिलांनी हळदी-कुंकू स्वतःच्या कपाळी लावावे.</p>
           <p>❋ खालील मंत्रांनी चार वेळा तळहातावर पाणी घेऊन प्यावे —<br>
@@ -4718,7 +4719,7 @@ footer{text-align:center;margin-top:30px;font-size:14px;color:var(--shai-soft);l
         <div class="accbody">
           <p>पौर्णिमेची रात्र, चंद्राची रात्र सर्वांना आनंद देते. आश्विन शु. पौर्णिमा म्हणजे 'कोजागरी पौर्णिमा' अशा या रात्री शरदाच्या चांदण्यात जे लोक आनंदात रमत खेळत जागरण करतात, त्यांच्यावर देव प्रसन्न होतात असा समज आहे. कारण या दिवशी भगवान विष्णू व लक्ष्मी पृथ्वीवर आकाश भ्रमण करतात व जे जागरण करून सेवा करतात, त्यांना आशीर्वाद देतात.</p>
           <p>हा उत्सव आश्विन शु. पौर्णिमा या दिवशी रात्री ठीक १२ ते १२.३९ या ३९ मिनिटात करायचा असतो. भगवान इंद्र, लक्ष्मी, चंद्र, कुबेर यांची वर्षातून सेवा करण्याची हीच एकमेव वेळ असते. शक्यतो हा उत्सव प्रत्येक सेवेकऱ्याने आपल्या घरीच करावा. उपरोक्त वरील देवता या दिवशी पृथ्वीतलावर आशीर्वाद देण्यासाठी येत असतात. त्यांना अमृताचा (दूध) नैवेद्य करावा.</p>
-          <img src="assets/images/kojagiri-purnima-diagram.webp" alt="कोजागरी पौर्णिमा — तांब्याचा कलश व आंब्याची पाने, लक्ष्मी व कुबेर यांच्या पूजेची मांडणी, चंद्राला अर्घ्य" style="width:100%;max-width:360px;display:block;margin:0 auto;border-radius:12px">
+          <img loading="lazy" decoding="async" src="assets/images/kojagiri-purnima-diagram.webp" alt="कोजागरी पौर्णिमा — तांब्याचा कलश व आंब्याची पाने, लक्ष्मी व कुबेर यांच्या पूजेची मांडणी, चंद्राला अर्घ्य" style="width:100%;max-width:360px;display:block;margin:0 auto;border-radius:12px">
           <p><b>❋ पूजाविधी मांडणी :</b> मांडणी करतांना एका पाटावर किंवा चौरंगावर —<br>
           १. लक्ष्मीचे प्रतीक म्हणून विड्याच्या जोड पानावर श्री गुरुपीठ सिध्द श्रीयंत्र (श्रीचक्र यंत्र) (श्रीयंत्र कागदी असेल तरी चालेल) ठेवावे.<br>
           २. विड्याच्या जोडपानावर कुबेराचे प्रतीक म्हणून श्री गुरुपीठ सिध्द कुबेर यंत्र ठेवावे. (श्रीयंत्र व कुबेर यंत्र नसल्यास सुपारी वापरावी.)<br>
@@ -4880,7 +4881,7 @@ footer{text-align:center;margin-top:30px;font-size:14px;color:var(--shai-soft);l
         सेवा व मार्गदर्शन आहे.</p>
       <div class="btns">
         <a class="btn btn-map" id="bVibhag" href="#" target="_blank" rel="noopener"
-           aria-label="विभागांची सविस्तर माहिती (नवीन टॅबमध्ये उघडेल)">
+           aria-label="विभागांची सविस्तर माहिती पहा (नवीन टॅबमध्ये उघडेल)">
           📋 विभागांची सविस्तर माहिती पहा
         </a>
       </div>
@@ -5074,12 +5075,14 @@ footer{text-align:center;margin-top:30px;font-size:14px;color:var(--shai-soft);l
 </div>
 
 <!-- तळाचे टॅब -->
-<nav class="tabs" id="tabs" role="tablist">
+<nav aria-label="मुख्य मेनू">
+<div class="tabs" id="tabs" role="tablist">
   <span class="tab-blob" id="tabBlob" aria-hidden="true"></span>
   <button type="button" role="tab" aria-selected="true"  id="tb-today" aria-controls="t-today" data-tab="today" class="on"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/><circle cx="12" cy="8.6" r="1" fill="#E9A812"/></svg></span>आज</button>
   <button type="button" role="tab" aria-selected="false" id="tb-aarti" aria-controls="t-aarti"  data-tab="aarti"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c.4 1.8-.2 3.2-1.2 4.3C9.5 7.6 9 9 9.4 10.6c.5 1.8 2 2.8 2.6 3 .6-.2 2.1-1.2 2.6-3 .4-1.6-.1-3-1.4-4.3C12.2 5.2 11.6 3.8 12 2z"/><path fill="currentColor" d="M7.5 14.2c1.2.9 2.7 1.5 4.5 1.5s3.3-.6 4.5-1.5c.3 1.7.1 3.3-.8 4.6-.8 1.2-2.1 2-3.7 2.2v1.7h-1v-1.7c-1.6-.2-2.9-1-3.7-2.2-.9-1.3-1.1-2.9-.8-4.6z"/><path class="flame" fill="#E9A812" d="M12 4.2c.7 1.2.5 2.2-.2 3-.6.7-.9 1.4-.7 2.2.3 1.1 1.3 1.7 1.7 1.8.4-.1 1.4-.7 1.7-1.8.2-.8-.1-1.5-.7-2.2-.7-.8-.9-1.8-.2-3-.5.4-1.1.7-1.6 1z"/></svg></span>आरती</button>
   <button type="button" role="tab" aria-selected="false" id="tb-karya" aria-controls="t-karya" data-tab="karya"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="17" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="16" y1="2.3" x2="16" y2="6.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><line x1="8" y1="2.3" x2="8" y2="6.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="1.8"/><rect x="9.3" y="13" width="3" height="3" rx="0.7" fill="#E9A812"/></svg></span>कार्यक्रम</button>
   <button type="button" role="tab" aria-selected="false" id="tb-mahiti" aria-controls="t-mahiti" data-tab="mahiti"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2a3.2 3.2 0 1 1 0 6.4 3.2 3.2 0 0 1 0-6.4zm0 8c3.7 0 6.8 2.2 6.8 5.2v1.2c0 .7-.6 1.2-1.2 1.2H6.4c-.7 0-1.2-.5-1.2-1.2V16.4c0-3 3.1-5.2 6.8-5.2z"/><circle cx="18.2" cy="7.2" r="2.1" fill="#E9A812"/></svg></span>माहिती</button>
+</div>
 </nav>
 
 <script>
