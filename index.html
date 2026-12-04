@@ -5086,6 +5086,10 @@ footer{text-align:center;margin-top:30px;font-size:14px;color:var(--shai-soft);l
 </nav>
 
 <script>
+// prefers-reduced-motion: वापरकर्त्याला अॅनिमेशन नको असल्यास smooth scroll ऐवजी instant scroll
+function scrollBehavior(){
+  return matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+}
 /* ============================================================
    १. सर्व माहिती इथे — फक्त हा भाग बदला, बाकी काही नको
    ============================================================ */
@@ -6760,11 +6764,11 @@ function ensureReadNav(details){
     if(i < 0 || !t) return;
     details.open = false;
     t.open = true;
-    setTimeout(() => t.scrollIntoView({ behavior:"smooth", block:"start" }), 10);
+    setTimeout(() => t.scrollIntoView({ behavior:scrollBehavior(), block:"start" }), 10);
   }
   prevBtn.addEventListener("click", () => goto(-1));
   nextBtn.addEventListener("click", () => goto(1));
-  topBtn.addEventListener("click", () => details.scrollIntoView({ behavior:"smooth", block:"start" }));
+  topBtn.addEventListener("click", () => details.scrollIntoView({ behavior:scrollBehavior(), block:"start" }));
   const vis = visiblePaathCards(), i = vis.indexOf(details);
   if(i <= 0) prevBtn.disabled = true;
   if(i < 0 || i >= vis.length - 1) nextBtn.disabled = true;
@@ -7026,7 +7030,7 @@ function applyScriptureHashRoute(){
     return;
   }
   el.setAttribute("open", "");
-  requestAnimationFrame(() => el.scrollIntoView({ behavior: "smooth", block: "start" }));
+  requestAnimationFrame(() => el.scrollIntoView({ behavior: scrollBehavior(), block: "start" }));
 }
 
 (async function loadPublicScriptures(){
@@ -7342,7 +7346,7 @@ const aartiSub = (function(){
     if(pendingScriptureId){
       applyScriptureHashRoute();
     }else{
-      window.scrollTo({ top:0, behavior:"smooth" });
+      window.scrollTo({ top:0, behavior:scrollBehavior() });
     }
   }
 
@@ -7499,7 +7503,7 @@ const aartiSub = (function(){
   // माहिती टॅबमधील पटकन-जा कार्ड्स व CTA बटणे — पान न बदलता त्याच पानावरील विभागाकडे स्क्रोल
   document.querySelectorAll("[data-jump]").forEach(el => {
     el.addEventListener("click", () => {
-      document.getElementById(el.dataset.jump)?.scrollIntoView({ behavior:"smooth", block:"start" });
+      document.getElementById(el.dataset.jump)?.scrollIntoView({ behavior:scrollBehavior(), block:"start" });
     });
   });
 
@@ -7643,7 +7647,7 @@ const aartiSub = (function(){
       btn.addEventListener("click", () => {
         aartiSub?.dakhav?.("paath");
         src.open = true;
-        src.scrollIntoView({ behavior: "smooth", block: "start" });
+        src.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
       });
       box.appendChild(btn);
     });
@@ -7831,7 +7835,7 @@ const aartiSub = (function(){
       if(best && score >= 10){
         aartiSub?.dakhav?.("paath");
         best.open = true;
-        best.scrollIntoView({ behavior: "smooth", block: "start" });
+        best.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
         thokLite();
       }
     };
@@ -8337,18 +8341,18 @@ const aartiSub = (function(){
     if(e.target.closest(".paathcta")){
       aartiSub.dakhav("paath");
       document.getElementById("paathSearch")?.focus({ preventScroll:true });
-      document.getElementById("panel-paath")?.scrollIntoView({ behavior:"smooth", block:"start" });
+      document.getElementById("panel-paath")?.scrollIntoView({ behavior:scrollBehavior(), block:"start" });
       return;
     }
     if(!e.target.closest(".jap")) return;
     aartiSub.dakhav("jap");
-    document.getElementById("mala")?.scrollIntoView({ behavior:"smooth", block:"start" });
+    document.getElementById("mala")?.scrollIntoView({ behavior:scrollBehavior(), block:"start" });
   });
   document.getElementById("tl")?.addEventListener("keydown", e => {
     if((e.key === "Enter" || e.key === " ") && e.target.classList?.contains("jap")){
       e.preventDefault();
       aartiSub.dakhav("jap");
-      document.getElementById("mala")?.scrollIntoView({ behavior:"smooth", block:"start" });
+      document.getElementById("mala")?.scrollIntoView({ behavior:scrollBehavior(), block:"start" });
     }
   });
 
@@ -8964,7 +8968,7 @@ document.getElementById("bAppShare").addEventListener("click", async (ev)=>{
   el.addEventListener("click", function(){
     setTimeout(function(){
       var target = document.getElementById("diwaliVisheshSection");
-      if(target) target.scrollIntoView({ behavior:"smooth", block:"start" });
+      if(target) target.scrollIntoView({ behavior:scrollBehavior(), block:"start" });
     }, 400);
   });
 })();
@@ -9005,7 +9009,7 @@ document.getElementById("bAppShare").addEventListener("click", async (ev)=>{
       el.addEventListener("click", function(){
         setTimeout(function(){
           var target = document.getElementById("margashirshaVisheshSection");
-          if(target){ target.hidden = false; target.scrollIntoView({ behavior:"smooth", block:"start" }); }
+          if(target){ target.hidden = false; target.scrollIntoView({ behavior:scrollBehavior(), block:"start" }); }
         }, 400);
       });
     }
@@ -9367,7 +9371,7 @@ document.getElementById("bAppShare").addEventListener("click", async (ev)=>{
       });
       if(target){
         target.open = true;
-        setTimeout(function(){ target.scrollIntoView({ behavior:"smooth", block:"start" }); }, 60);
+        setTimeout(function(){ target.scrollIntoView({ behavior:scrollBehavior(), block:"start" }); }, 60);
       }
     }, 350);
   }
