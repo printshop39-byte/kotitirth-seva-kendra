@@ -74,6 +74,8 @@
 .pc-drow .v{ color:var(--shai); font-weight:600; text-align:right; }
 .pc-drow.pc-warn .k{ color:#A8420F; font-weight:600; }
 .pc-drow.pc-warn .v{ color:#A8420F; }
+.pc-drow.pc-good .k{ color:#22683A; font-weight:600; }
+.pc-drow.pc-good .v{ color:#22683A; }
 .pc-note{ font-size:12.5px; color:var(--shai); font-weight:600; margin-top:8px;
   line-height:1.55; text-align:center; }
 
@@ -134,6 +136,8 @@ html[data-theme="dark"] .pc-badge.civic{
 }
 html[data-theme="dark"] .pc-drow.pc-warn .k,
 html[data-theme="dark"] .pc-drow.pc-warn .v{ color:#E8A598; }
+html[data-theme="dark"] .pc-drow.pc-good .k,
+html[data-theme="dark"] .pc-drow.pc-good .v{ color:#8FE0A0; }
 /* OS-स्तरावर डार्क प्राधान्य असल्यास (data-theme नसतानाही) चंद्रपट्टी सुवाच्य */
 @media (prefers-color-scheme: dark){
   html:not([data-theme="light"]) .pc-phaselabel{ color:#cbb98f; }

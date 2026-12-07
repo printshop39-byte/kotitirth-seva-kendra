@@ -10,7 +10,7 @@
   "use strict";
   var KT = window.KT || {};
   var M = KT.PanchangMarathi, E = KT.PanchangEngine, FR = KT.FestivalRules,
-      Moon = KT.Moon, LE = KT.LocalEvents, SU = KT.SiteUpdate;
+      Moon = KT.Moon, LE = KT.LocalEvents, SU = KT.SiteUpdate, Muh = KT.PanchangMuhurat;
 
   function ready(fn) {
     if (document.readyState === "loading")
@@ -109,7 +109,6 @@
     details += drow("सूर्य राशी", esc(P.sunRashi || "—"));
     details += drow("सूर्योदय", P.sunrise ? esc(M.formatClock(P.sunrise)) : "—");
     details += drow("सूर्यास्त", P.sunset ? esc(M.formatClock(P.sunset)) : "—");
-    details += drow("राहू काळ", esc((RAHU_KAAL[P.weekdayIndex] || {}).label || "—"), "pc-warn");
     // चंद्रोदय दर २९.५ दिवसांतून एकदा एखाद्या तारखेला अजिबात होत नाही (रोज सुमारे ५०
     // मिनिटे उशिरा होत असल्याने मागच्या/पुढच्या तारखेला मोजला जातो) — हे सामान्य आहे,
     // चूक नाही. अशा वेळी पुढचा प्रत्यक्ष चंद्रोदय (आज रात्री उशिरा/पहाटे) दाखवतो.
@@ -120,6 +119,38 @@
     details += drow("चंद्रोदय", moonriseHtml);
     if (P.moonset) details += drow("चंद्रास्त", esc(M.formatClock(P.moonset)));
     details += drow("चंद्रकला", dev(Math.round(P.moon.illumFraction * 100)) + "% प्रकाशित");
+
+    // ---- मुहूर्त व शुभ-अशुभ वेळा (वेगळा accordion) ----
+    var muh = Muh ? Muh.compute(P) : null;
+    var muhurat = "";
+    muhurat += drow("राहू काळ", esc((RAHU_KAAL[P.weekdayIndex] || {}).label || "—"), "pc-warn");
+    if (muh) {
+      muhurat += drow("यमगंड", esc(muh.yamagandaLabel), "pc-warn");
+      muhurat += drow("गुलिक काळ", esc(muh.gulikaLabel), "pc-warn");
+      muhurat += drow("दिशा शूळ", muh.dishaShool ? esc(muh.dishaShool) : "आज नाही (सर्व दिशांना प्रवास सुरक्षित)",
+        muh.dishaShool ? "pc-warn" : "pc-good");
+      if (muh.abhijit) {
+        muhurat += drow("अभिजीत मुहूर्त",
+          esc(M.formatClock(muh.abhijit.start)) + " ते " + esc(M.formatClock(muh.abhijit.end)), "pc-good");
+      }
+      muhurat += drow("पंचक", muh.panchak ? "हो — आज पंचक आहे" : "नाही", muh.panchak ? "pc-warn" : "");
+      if (muh.bhadra && muh.bhadra.active) {
+        muhurat += drow("भद्रा",
+          (muh.bhadra.start ? esc(M.formatClock(muh.bhadra.start)) + " ते " : "") +
+          (muh.bhadra.end ? esc(M.formatClock(muh.bhadra.end)) : "—"), "pc-warn");
+      } else {
+        muhurat += drow("भद्रा", "आज नाही");
+      }
+      if (muh.hora) {
+        muhurat += drow("सध्याची होरा", esc(muh.hora.planet) + " <span style=\"font-weight:400;color:var(--shai-soft)\">(" +
+          esc(M.formatClock(muh.hora.start)) + " ते " + esc(M.formatClock(muh.hora.end)) + ")</span>");
+      }
+      if (muh.choghadiya) {
+        muhurat += drow("सध्याचा चौघडिया", esc(muh.choghadiya.name) + " <span style=\"font-weight:400;color:var(--shai-soft)\">(" +
+          esc(M.formatClock(muh.choghadiya.start)) + " ते " + esc(M.formatClock(muh.choghadiya.end)) + ")</span>",
+          muh.choghadiya.type === "शुभ" ? "pc-good" : (muh.choghadiya.type === "अशुभ" ? "pc-warn" : ""));
+      }
+    }
 
     root.innerHTML =
       bannerHtml +
@@ -138,6 +169,12 @@
         'सविस्तर पंचांग <span class="pc-caret" aria-hidden="true">▾</span></button>' +
       '<div class="pc-details" id="pc-details" hidden>' + details +
         '<p class="pc-note">गणना कोल्हापूरच्या स्थानानुसार · भारतीय प्रमाणवेळ · सूर्योदयाधारित तिथी.</p>' +
+      "</div>" +
+      '<button type="button" class="pc-expand" aria-expanded="false" aria-controls="pc-muhurat" style="margin-top:8px">' +
+        'मुहूर्त व शुभ-अशुभ वेळा <span class="pc-caret" aria-hidden="true">▾</span></button>' +
+      '<div class="pc-details" id="pc-muhurat" hidden>' + muhurat +
+        '<p class="pc-note">होरा/चौघडिया पान उघडले त्या क्षणाप्रमाणे — तास-दोन तास पान उघडे ठेवल्यास पुन्हा ताजे करा. ' +
+        'सर्वार्थ सिद्धी/अमृत सिद्धी योग येथे मुद्दाम दाखवलेला नाही — वेगवेगळ्या पंचांगांत त्याचा तक्ता जुळत नाही.</p>' +
       "</div>";
 
     // चंद्र
@@ -146,14 +183,21 @@
         { illumFraction: P.moon.illumFraction, waxing: P.moon.waxing });
     } catch (e) { try { console.error("[panchang] moon render:", e); } catch (_) {} }
 
-    // सविस्तर टॉगल (accessible)
-    var btn = root.querySelector(".pc-expand");
-    var panel = root.querySelector("#pc-details");
-    btn.addEventListener("click", function () {
-      var open = btn.getAttribute("aria-expanded") === "true";
-      btn.setAttribute("aria-expanded", open ? "false" : "true");
-      panel.hidden = open;
-      btn.firstChild && (btn.childNodes[0].nodeValue = open ? "सविस्तर पंचांग " : "थोडक्यात पंचांग ");
+    // सविस्तर टॉगल (accessible) — दोन्ही accordion बटणांसाठी (पंचांग + मुहूर्त)
+    var labels = {
+      "pc-details": ["सविस्तर पंचांग ", "थोडक्यात पंचांग "],
+      "pc-muhurat": ["मुहूर्त व शुभ-अशुभ वेळा ", "मुहूर्त लपवा "]
+    };
+    root.querySelectorAll(".pc-expand").forEach(function (btn) {
+      var panel = root.querySelector("#" + btn.getAttribute("aria-controls"));
+      if (!panel) return;
+      btn.addEventListener("click", function () {
+        var open = btn.getAttribute("aria-expanded") === "true";
+        btn.setAttribute("aria-expanded", open ? "false" : "true");
+        panel.hidden = open;
+        var lab = labels[panel.id];
+        if (lab && btn.firstChild) btn.childNodes[0].nodeValue = open ? lab[0] : lab[1];
+      });
     });
   }
 

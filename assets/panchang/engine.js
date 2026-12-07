@@ -164,6 +164,8 @@
       var sm = sidMoonLon(ref);
       var nIdx = Math.floor(sm / NAK_STEP);
       var nakEnd = crossTime(sidMoonLon, ref, ((nIdx + 1) * NAK_STEP) % 360, 2);
+      // नक्षत्रातील सध्याचे स्थान (०..१, पंचक-गणनेसाठी — धनिष्ठा उत्तरार्ध ओळखण्यासाठी)
+      var nakFrac = (sm - nIdx * NAK_STEP) / NAK_STEP;
 
       // ---- योग (निरयन सूर्य+चंद्र) ----
       var yogaFn = function (t) { return norm(sidSunLon(t) + sidMoonLon(t)); };
@@ -174,6 +176,10 @@
       var kIdx = Math.floor(phase / KARANA_STEP);       // 0..59
       var keAstro = A.SearchMoonPhase(((kIdx + 1) * KARANA_STEP) % 360, ref, 1);
       var karanaEnd = keAstro ? keAstro.date : null;
+      // करणाची सुरुवात (भद्रा-कालावधीसाठी) — हाच अंश महिन्यातून एकदाच येतो,
+      // त्यामुळे ref च्या १ दिवस आधीपासून पुढे शोधल्यास नेमकी आधीची वेळ मिळते.
+      var ksAstro = A.SearchMoonPhase((kIdx * KARANA_STEP) % 360, new Date(ref.getTime() - DAYMS), 2);
+      var karanaStart = ksAstro ? ksAstro.date : null;
 
       // ---- मास ----
       var masa = masaAt(ref);
@@ -267,12 +273,13 @@
         weekdayIndex: ip.wd,
         gregorian: new Date(Date.UTC(ip.y, ip.mo, ip.d, 6, 0, 0)),
         sunrise: sunrise, sunset: sunset, moonrise: moonrise, moonset: moonset, moonriseNext: moonriseNext,
+        nextSunrise: nextSr,
         sunRashi: RASHI[sunRashiIdx], moonRashi: RASHI[moonRashiIdx],
         ritu: ritu, ayan: ayanName, shake: shakeVarsh, vikramSamvat: vikramSamvat,
         tithi: { num: tithiNum, paksha: paksha, endTime: tithiEnd, next: nextTithi },
-        nakshatra: { num: nIdx + 1, endTime: nakEnd },
+        nakshatra: { num: nIdx + 1, endTime: nakEnd, frac: nakFrac },
         yoga: { num: yIdx + 1, endTime: yogaEnd },
-        karana: { index: kIdx, endTime: karanaEnd },
+        karana: { index: kIdx, startTime: karanaStart, endTime: karanaEnd },
         masa: masa,
         moon: {
           illumFraction: illum.phase_fraction,
